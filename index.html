@@ -277,6 +277,105 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .subbar.subbar-stacked {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .subbar-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .shuffle-strip {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shuffle-modes-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shuffle-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .shuffle-toggles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-toggle {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .chip-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip-toggle.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .chip-toggle.active {
+      color: #a5b4fc;
+    }
+
+    .chip-toggle.dimmed {
+      opacity: 0.58;
+    }
+
+    .mini-status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mini-status-pill.shuffled {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning-dark);
+    }
+
     .seg-group {
       display: inline-flex;
       background: var(--bg-subtle);
@@ -1049,6 +1148,48 @@
         font-size: 0.8rem;
       }
 
+      #tab-short .subbar-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      #tab-short .subbar-controls select.icon-btn {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 140px;
+      }
+
+      #tab-short #btn-short-aux {
+        flex: 1 1 100%;
+      }
+
+      .shuffle-strip {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+      }
+
+      .shuffle-modes-wrap {
+        width: 100%;
+      }
+
+      .shuffle-label {
+        display: none;
+      }
+
+      .shuffle-toggles {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px;
+      }
+
+      .chip-toggle {
+        justify-content: center;
+        font-size: 0.76rem;
+        padding: 7px 8px;
+      }
+
       .focus-card {
         padding: 16px 14px;
         border-radius: 16px;
@@ -1170,28 +1311,59 @@
 
     <!-- ==================== TAB 1: TRẮC NGHIỆM (45 CÂU) ==================== -->
     <section id="tab-mcq" class="tab-section active">
-      <div class="subbar">
-        <div class="seg-group">
-          <button class="seg-btn active" id="mcq-view-focus" onclick="setMcqView('focus')">
-            🎯 Từng câu <span class="hide-on-mobile">(Phím 1-4)</span>
-          </button>
-          <button class="seg-btn" id="mcq-view-reflex" onclick="setMcqView('reflex')">
-            ⚡ Mẹo 3 Giây
-          </button>
-          <button class="seg-btn" id="mcq-view-list" onclick="setMcqView('list')">
-            📜 Cả 45 câu
-          </button>
+      <div class="subbar subbar-stacked">
+        <div class="subbar-main-row">
+          <div class="seg-group">
+            <button class="seg-btn active" id="mcq-view-focus" onclick="setMcqView('focus')">
+              🎯 Từng câu <span class="hide-on-mobile">(Phím 1-4)</span>
+            </button>
+            <button class="seg-btn" id="mcq-view-reflex" onclick="setMcqView('reflex')">
+              ⚡ Mẹo 3 Giây
+            </button>
+            <button class="seg-btn" id="mcq-view-list" onclick="setMcqView('list')">
+              📜 Cả 45 câu
+            </button>
+          </div>
+
+          <div class="subbar-controls">
+            <select id="mcq-filter" class="icon-btn" onchange="applyMcqFilter()">
+              <option value="all">Tất cả (45 câu)</option>
+              <option value="wrong">🔴 Câu đang sai</option>
+              <option value="unanswered">⚪ Chưa làm</option>
+              <option value="starred">⭐ Đánh dấu sao</option>
+            </select>
+            <button class="icon-btn" onclick="quickShuffleMcq()" id="btn-shuffle" title="Tráo mới ngay theo kiểu đang chọn">🔀 Đảo</button>
+            <button class="icon-btn" onclick="resetMcq()">🔄 Reset</button>
+          </div>
         </div>
 
-        <div class="subbar-controls">
-          <select id="mcq-filter" class="icon-btn" onchange="applyMcqFilter()">
-            <option value="all">Tất cả (45 câu)</option>
-            <option value="wrong">🔴 Câu đang sai</option>
-            <option value="unanswered">⚪ Chưa làm</option>
-            <option value="starred">⭐ Đánh dấu sao</option>
-          </select>
-          <button class="icon-btn" onclick="shuffleMcqQuestions()" id="btn-shuffle">🔀 Đảo</button>
-          <button class="icon-btn" onclick="resetMcq()">🔄 Reset</button>
+        <div class="shuffle-strip">
+          <div class="shuffle-modes-wrap">
+            <span class="shuffle-label">Kiểu tráo:</span>
+            <div class="seg-group seg-group-4">
+              <button class="seg-btn active" id="shuf-mode-original" onclick="setMcqShuffleMode('original')">
+                📋 Gốc 1–45
+              </button>
+              <button class="seg-btn" id="shuf-mode-full" onclick="setMcqShuffleMode('full')">
+                🎲 Đảo đề + A–D
+              </button>
+              <button class="seg-btn" id="shuf-mode-questions" onclick="setMcqShuffleMode('questions')">
+                🔀 Chỉ đảo câu
+              </button>
+              <button class="seg-btn" id="shuf-mode-smart" onclick="setMcqShuffleMode('smart')">
+                🎯 Ưu tiên sai &amp; chưa làm
+              </button>
+            </div>
+          </div>
+
+          <div class="shuffle-toggles">
+            <button class="chip-toggle" id="btn-toggle-opt-shuffle" onclick="toggleMcqOptShuffle()" title="Đảo vị trí 4 đáp án A, B, C, D để chống học vẹt chữ cái">
+              🎲 Đảo A–D
+            </button>
+            <button class="chip-toggle active dimmed" id="btn-toggle-lock-d" onclick="toggleLockAllCorrectD()" title="Giữ đáp án 'Tất cả các phương án đều đúng' / 'Tất cả đều đúng' ở D">
+              🔒 Giữ "Tất cả đúng" ở D
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1209,7 +1381,10 @@
             <span style="font-weight:800; font-size:0.9rem;">Bản đồ 45 câu</span>
             <span style="font-size:0.78rem; color:var(--text-muted);" id="palette-summary">0/45 đúng</span>
           </div>
-          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+          <div id="palette-order-badge" style="font-size:0.75rem; color:var(--primary); font-weight:700; margin-top:5px;">
+            📋 Thứ tự gốc (1 → 45)
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">
             💡 Vuốt trái/phải trên điện thoại hoặc bấm ô số để chuyển câu.
           </div>
           <div class="palette-grid" id="mcq-palette-grid"></div>
@@ -1242,14 +1417,16 @@
         </div>
 
         <div class="subbar-controls">
-          <select id="short-group-filter" class="icon-btn" onchange="renderShortTab()">
+          <select id="short-group-filter" class="icon-btn" onchange="onShortFilterChange()">
             <option value="all">Tất cả 30 câu (46–75)</option>
             <option value="g1">1930–1945 (Câu 46–55)</option>
             <option value="g2">1945–1975 (Câu 56–65)</option>
             <option value="g3">Đổi mới (Câu 66–75)</option>
             <option value="unmastered">Chưa thuộc lòng</option>
           </select>
-          <button class="icon-btn" id="btn-short-aux" onclick="toggleShortAux()" style="display:none; grid-column: span 2;">
+          <button class="icon-btn" id="btn-short-shuffle" onclick="shuffleShortQuestions()" title="Đảo ngẫu nhiên câu ngắn & Flashcard (Fisher-Yates)">🔀 Đảo</button>
+          <button class="icon-btn" id="btn-short-orig" onclick="resetShortOrder()" style="display:none;" title="Quay về thứ tự gốc 46–75">↩️ Gốc</button>
+          <button class="icon-btn" id="btn-short-aux" onclick="toggleShortAux()" style="display:none;">
             👁️ Mở hết
           </button>
         </div>
@@ -1462,54 +1639,50 @@ const essayList = [
   },
   {
     id: 77,
-    name: "Bài học Chống Mỹ & Phát huy",
-    fullQ: "Câu 77. Trình bày một số bài học kinh nghiệm trong cuộc kháng chiến chống Mỹ, cứu nước của nhân dân Việt Nam (1954-1975). Theo anh (chị) Đảng phải làm gì để tiếp tục kế thừa, phát huy những bài học đó trong bối cảnh hiện nay.",
+    name: "Vai trò Đảng KC Chống Mỹ & SV",
+    fullQ: "Câu 77. Phân tích vai trò lãnh đạo của Đảng trong cuộc kháng chiến chống Mỹ, cứu nước (1954–1975). Liên hệ trách nhiệm của sinh viên hiện nay.",
     sections: [
       {
-        title: "1. Một số bài học kinh nghiệm trong cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)",
-        chain: "Ngọn cờ ĐLDT & CNXH ➔ Phương pháp đấu tranh tổng hợp ➔ Tổ chức chiến đấu giỏi ➔ Xây dựng Đảng & đoàn kết quốc tế",
+        title: "1. Vai trò lãnh đạo của Đảng trong cuộc kháng chiến chống Mỹ, cứu nước (2.000 Points — Chuẩn đáp án chấm thi)",
+        chain: "Đường lối đúng (0.5đ) ➔ Đại đoàn kết Bắc - Nam (0.5đ) ➔ 3 hình thức đấu tranh (0.25đ) ➔ Dân tộc + Thời đại (0.25đ) ➔ Nhân tố quyết định Xuân 1975 (0.5đ)",
         items: [
           {
-            head: "Một là, giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội",
-            detail: "Kết hợp chặt chẽ hai chiến lược cách mạng ở {{hai miền Nam – Bắc}} nhằm huy động sức mạnh {{toàn dân đánh Mỹ, cả nước đánh Mỹ}}."
+            head: "Đề ra đường lối cách mạng đúng đắn (0.500đ)",
+            detail: "Xác định {{hai nhiệm vụ chiến lược}}: {{Cách mạng XHCN ở miền Bắc}} và {{Cách mạng DTDCND ở miền Nam}}; mục tiêu chung là {{giải phóng miền Nam, thống nhất đất nước}}."
           },
           {
-            head: "Hai là, tìm ra phương pháp đấu tranh đúng đắn, sáng tạo",
-            detail: "Thực hiện {{khởi nghĩa toàn dân}} và {{chiến tranh nhân dân}}; sử dụng {{phương pháp cách mạng tổng hợp}} (kết hợp đấu tranh quân sự, chính trị, ngoại giao)."
+            head: "Lãnh đạo xây dựng, phát huy sức mạnh đại đoàn kết toàn dân tộc (0.500đ)",
+            detail: "Tập hợp {{mọi lực lượng yêu nước}}; kết hợp sức mạnh của {{hậu phương miền Bắc}} và {{tiền tuyến miền Nam}}."
           },
           {
-            head: "Ba là, phải có công tác tổ chức chiến đấu giỏi",
-            detail: "Phát huy năng lực chỉ đạo của {{các cấp bộ Đảng}} và {{các cấp chi ủy quân đội}}; thực hiện {{giành thắng lợi từng bước đến thắng lợi hoàn toàn}}."
+            head: "Lãnh đạo kết hợp các hình thức đấu tranh (0.250đ)",
+            detail: "Kết hợp đấu tranh {{chính trị, quân sự và ngoại giao}}; đánh bại {{các chiến lược chiến tranh của Mỹ}}."
           },
           {
-            head: "Bốn là, coi trọng xây dựng Đảng, lực lượng cách mạng và đoàn kết quốc tế",
-            detail: "Hết sức coi trọng {{công tác xây dựng Đảng}}, xây dựng {{lực lượng cách mạng}} trong cả nước; tranh thủ tối đa {{sự đồng tình, ủng hộ của quốc tế}}."
+            head: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại (0.250đ)",
+            detail: "Tranh thủ sự ủng hộ của {{các nước xã hội chủ nghĩa}} và {{lực lượng tiến bộ trên thế giới}}."
+          },
+          {
+            head: "Ý nghĩa và vai trò quyết định của sự lãnh đạo của Đảng (0.500đ)",
+            detail: "Sự lãnh đạo của Đảng là {{nhân tố hàng đầu quyết định thắng lợi}}; đỉnh cao là {{Đại thắng mùa Xuân 1975}}, giải phóng hoàn toàn miền Nam, thống nhất đất nước."
           }
         ]
       },
       {
-        title: "2. Đảng phải làm gì để tiếp tục kế thừa, phát huy những bài học đó trong bối cảnh hiện nay",
-        chain: "Kiên định mục tiêu ➔ Lấy dân làm gốc ➔ Kết hợp kinh tế với QP-AN ➔ Hội nhập quốc tế ➔ Xây dựng, chỉnh đốn Đảng",
+        title: "2. Liên hệ trách nhiệm của sinh viên hiện nay (1.500 Points — Chuẩn đáp án chấm thi)",
+        chain: "Nhận thức tư tưởng (0.5đ) ➔ Học tập & rèn luyện (0.5đ) ➔ Hành động thực tiễn (0.5đ)",
         items: [
           {
-            head: "Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội",
-            detail: "Vận dụng sáng tạo {{chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh}}; kết hợp chặt chẽ hai nhiệm vụ chiến lược là {{xây dựng và bảo vệ Tổ quốc}}."
+            head: "Nhận thức về tư tưởng (0.500đ)",
+            detail: "Bồi dưỡng {{lòng yêu nước, tự hào dân tộc}}; tìm hiểu {{lịch sử dân tộc, lịch sử Đảng}} và truyền thống cách mạng."
           },
           {
-            head: "Phát huy sức mạnh đại đoàn kết toàn dân tộc",
-            detail: "Thực hiện nhất quán quan điểm {{“lấy dân làm gốc”}}; phát huy {{quyền làm chủ của nhân dân}} và xây dựng {{“thế trận lòng dân”}} vững chắc."
+            head: "Học tập và rèn luyện (0.500đ)",
+            detail: "Nâng cao trình độ {{chuyên môn, ngoại ngữ, tin học}}; rèn luyện {{đạo đức, lối sống và kỹ năng nghề nghiệp}}."
           },
           {
-            head: "Kết hợp phát triển kinh tế với củng cố quốc phòng, an ninh",
-            detail: "Xây dựng {{nền quốc phòng toàn dân}} gắn với {{thế trận an ninh nhân dân}} vững mạnh; chủ động bảo vệ Tổ quốc {{từ sớm, từ xa}}."
-          },
-          {
-            head: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại",
-            detail: "Phát huy nội lực, {{tự lực, tự cường}}; đồng thời chủ động, tích cực {{hội nhập quốc tế}} toàn diện, sâu rộng."
-          },
-          {
-            head: "Xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh",
-            detail: "Nâng cao {{năng lực lãnh đạo và sức chiến đấu}} của Đảng; giữ vững ổn định chính trị và kiên quyết {{phòng, chống tham nhũng, tiêu cực}}."
+            head: "Hành động thực tiễn (0.500đ)",
+            detail: "{{Chấp hành pháp luật}}; tham gia {{hoạt động xã hội, tình nguyện}}; đấu tranh chống {{thông tin sai trái, xuyên tạc lịch sử}}; góp phần {{xây dựng và bảo vệ Tổ quốc}} thời kỳ hội nhập quốc tế."
           }
         ]
       }
@@ -1628,56 +1801,56 @@ const essayList = [
   {
     id: 80,
     name: "Đổi mới Đại hội VI (1986)",
-    fullQ: "Câu 80. Phân tích nội dung đường lối đổi mới toàn diện đất nước được Đảng Cộng sản Việt Nam đề ra tại Đại hội VI (1986). Những bài học kinh nghiệm mà Đảng ta đã đúc kết cho công cuộc phát triển đất nước trong giai đoạn hiện nay.",
+    fullQ: "Câu 80. Phân tích những nội dung cơ bản của đường lối đổi mới toàn diện đất nước được Đảng Cộng sản Việt Nam đề ra tại Đại hội VI (1986). Nêu những bài học kinh nghiệm của Đảng đối với công cuộc phát triển đất nước hiện nay.",
     sections: [
       {
         title: "1. Nội dung đường lối đổi mới toàn diện (2.000 Points — Chuẩn đáp án chấm thi)",
-        chain: "Tư duy lý luận ➔ Chính sách kinh tế ➔ Đối ngoại & KT đối ngoại ➔ Quản lý của Nhà nước ➔ Lãnh đạo của Đảng",
+        chain: "Tư duy lý luận (0.5đ) ➔ Chính sách kinh tế (0.5đ) ➔ Đối ngoại & KT đối ngoại (0.25đ) ➔ Quản lý Nhà nước (0.25đ) ➔ Lãnh đạo của Đảng (0.5đ)",
         items: [
           {
-            head: "Đổi mới tư duy lý luận",
-            detail: "Nhận thức rõ hơn về {{chủ nghĩa xã hội}} và {{thời kỳ quá độ lên chủ nghĩa xã hội}}, xác định những {{đặc trưng và quy luật khách quan}} của thời kỳ quá độ."
+            head: "Đổi mới tư duy lý luận (0.500đ)",
+            detail: "Nhận thức rõ hơn về {{chủ nghĩa xã hội}} và {{thời kỳ quá độ lên CNXH}}; xác định {{đặc trưng và quy luật khách quan}} của thời kỳ quá độ."
           },
           {
-            head: "Đổi mới quan điểm, chính sách kinh tế",
-            detail: "Thừa nhận {{nền kinh tế nhiều thành phần}}; đổi mới cơ cấu kinh tế, tập trung thực hiện {{ba chương trình kinh tế lớn}}: lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu; từng bước xóa bỏ {{cơ chế quản lý tập trung quan liêu, bao cấp}}."
+            head: "Đổi mới quan điểm, chính sách kinh tế (0.500đ)",
+            detail: "Thừa nhận {{nền kinh tế nhiều thành phần}}; đổi mới cơ cấu kinh tế, tập trung {{ba chương trình kinh tế lớn}} (lương thực – thực phẩm, hàng tiêu dùng, hàng xuất khẩu); từng bước xóa bỏ {{cơ chế tập trung quan liêu, bao cấp}}."
           },
           {
-            head: "Đổi mới chính sách đối ngoại và kinh tế đối ngoại",
-            detail: "Mở rộng {{quan hệ kinh tế đối ngoại}}, khuyến khích {{đầu tư nước ngoài}} và tạo điều kiện thuận lợi cho {{người nước ngoài, người Việt Nam ở nước ngoài}} hợp tác, kinh doanh tại Việt Nam."
+            head: "Đổi mới chính sách đối ngoại và kinh tế đối ngoại (0.250đ)",
+            detail: "Mở rộng {{quan hệ kinh tế đối ngoại}}, khuyến khích {{đầu tư nước ngoài}}; tạo thuận lợi cho {{người nước ngoài, người Việt Nam ở nước ngoài}} hợp tác, kinh doanh tại Việt Nam."
           },
           {
-            head: "Đổi mới vai trò quản lý, điều hành của Nhà nước",
-            detail: "{{Kiện toàn bộ máy nhà nước}}; phân biệt chức năng {{quản lý nhà nước về kinh tế}} với chức năng {{sản xuất, kinh doanh}}; kết hợp {{quản lý theo ngành}} với {{quản lý theo địa phương và vùng lãnh thổ}}."
+            head: "Đổi mới vai trò quản lý, điều hành của Nhà nước (0.250đ)",
+            detail: "{{Kiện toàn bộ máy nhà nước}}; phân biệt {{quản lý nhà nước về kinh tế}} với {{sản xuất, kinh doanh}}; kết hợp {{quản lý theo ngành}} với {{địa phương và vùng lãnh thổ}}."
           },
           {
-            head: "Đổi mới nội dung và phương thức lãnh đạo của Đảng",
-            detail: "Nâng cao {{năng lực lãnh đạo, sức chiến đấu}} và {{năng lực tổ chức thực tiễn}} của Đảng; tăng cường {{đoàn kết, thống nhất}} và đấu tranh chống tiêu cực."
+            head: "Đổi mới nội dung và phương thức lãnh đạo của Đảng (0.500đ)",
+            detail: "Nâng cao {{năng lực lãnh đạo, sức chiến đấu}} và {{tổ chức thực tiễn}} của Đảng; tăng cường {{đoàn kết, thống nhất}}, đấu tranh chống tiêu cực."
           }
         ]
       },
       {
         title: "2. Bài học kinh nghiệm đối với công cuộc phát triển đất nước hiện nay (1.500 Points — Chuẩn đáp án chấm thi)",
-        chain: "Kiên định mục tiêu ➔ Xuất phát từ thực tiễn ➔ Lấy dân làm gốc ➔ Dân tộc & thời đại ➔ Xây dựng Đảng",
+        chain: "Kiên định mục tiêu (0.5đ) ➔ Thực tiễn & quy luật (0.25đ) ➔ Lấy dân làm gốc (0.25đ) ➔ Dân tộc & thời đại (0.25đ) ➔ Xây dựng Đảng (0.25đ)",
         items: [
           {
-            head: "Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội",
+            head: "Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội (0.500đ)",
             detail: "Đồng thời vận dụng sáng tạo {{chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh}}."
           },
           {
-            head: "Xuất phát từ thực tiễn, tôn trọng và hành động theo quy luật khách quan",
+            head: "Xuất phát từ thực tiễn, tôn trọng và hành động theo quy luật khách quan (0.250đ)",
             detail: "Thường xuyên {{đổi mới tư duy}} và {{phương thức lãnh đạo}}."
           },
           {
-            head: "Lấy dân làm gốc",
+            head: "Lấy dân làm gốc (0.250đ)",
             detail: "Phát huy {{quyền làm chủ}} và sức mạnh {{đại đoàn kết toàn dân tộc}}."
           },
           {
-            head: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại",
+            head: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại (0.250đ)",
             detail: "Chủ động, tích cực {{hội nhập quốc tế}}."
           },
           {
-            head: "Xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh",
+            head: "Xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh (0.250đ)",
             detail: "Giữ vững {{ổn định chính trị}} và {{phát huy dân chủ}}."
           }
         ]
@@ -1686,58 +1859,73 @@ const essayList = [
   },
   {
     id: 81,
-    name: "Thành tựu 1986-2021 & ĐH XIII",
-    fullQ: "Câu 81. Trình bày những thành tựu cơ bản trong công cuộc đổi mới đất nước (1986-2021). Theo anh (chị) để phát huy những thành tựu đó trong thực hiện nghị quyết Đại hội XIII giai đoạn 2021 - 2026 Đảng ta cần phải làm gì?",
+    name: "Thành tựu 1986-2021 & Liên hệ",
+    fullQ: "Câu 81. Trình bày những thành tựu cơ bản trong công cuộc đổi mới đất nước (1986-2021). Theo anh (chị) để phát huy những thành tựu đó trong thực hiện Nghị quyết Đại hội XIII giai đoạn 2021 - 2026 Đảng ta cần phải làm gì?",
     sections: [
       {
-        title: "1. Những thành tựu cơ bản trong công cuộc đổi mới đất nước (1986–2021)",
-        chain: "Đánh giá tổng quát ➔ Kinh tế ➔ Văn hóa – xã hội ➔ Quốc phòng, an ninh & đối ngoại ➔ Xây dựng Đảng",
+        title: "1. Thành tựu cơ bản của công cuộc đổi mới (1986–2021) (2.000 Points — Chuẩn đáp án chấm thi)",
+        chain: "Kinh tế thoát khủng hoảng (0.25đ) ➔ Chính trị, QP-AN, Dân chủ, Đoàn kết (0.25đ) ➔ Văn hóa & Đời sống (0.5đ) ➔ Xây dựng Đảng, Nhà nước & Bảo vệ TQ (0.5đ) ➔ Đối ngoại & Vị thế quốc tế (0.5đ)",
         items: [
           {
-            head: "Thành tựu tổng quát",
-            detail: "Qua 35 năm đổi mới, đất nước đạt những thành tựu to lớn, có ý nghĩa lịch sử; {{“Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay”}}."
+            head: "Kinh tế thoát khủng hoảng, tăng trưởng khá (0.250đ)",
+            detail: "Ra khỏi {{khủng hoảng kinh tế – xã hội}} và tình trạng kém phát triển; {{nền kinh tế thị trường định hướng XHCN}} từng bước hình thành, phát triển."
           },
           {
-            head: "Về kinh tế",
-            detail: "Ra khỏi khủng hoảng kinh tế – xã hội, trở thành {{nước đang phát triển có thu nhập trung bình}}; quy mô kinh tế tăng mạnh; {{thể chế kinh tế thị trường định hướng XHCN}} từng bước hoàn thiện."
+            head: "Chính trị – xã hội ổn định, mở rộng dân chủ và đại đoàn kết (0.250đ)",
+            detail: "Ổn định chính trị – xã hội, tăng cường {{quốc phòng, an ninh}}; phát huy, mở rộng {{dân chủ XHCN}}; củng cố {{đại đoàn kết toàn dân tộc}}."
           },
           {
-            head: "Về văn hóa – xã hội và con người",
-            detail: "Đời sống vật chất, tinh thần của nhân dân được cải thiện rõ rệt; {{xóa đói, giảm nghèo}} đạt kết quả ấn tượng; {{giáo dục, y tế, khoa học – công nghệ}} và an sinh xã hội phát triển tích cực."
+            head: "Văn hóa – xã hội phát triển, đời sống nhân dân nâng lên (0.500đ)",
+            detail: "Đạt thành tựu quan trọng; {{đời sống vật chất và tinh thần}} được nâng lên, một số mặt đạt trình độ {{các nước phát triển trung bình}}."
           },
           {
-            head: "Về chính trị, quốc phòng, an ninh và đối ngoại",
-            detail: "Giữ vững {{ổn định chính trị – xã hội}}, bảo vệ vững chắc {{độc lập, chủ quyền, toàn vẹn lãnh thổ}}; phá thế bao vây, cấm vận, {{hội nhập quốc tế sâu rộng}}."
+            head: "Đẩy mạnh xây dựng Đảng, hệ thống chính trị và bảo vệ Tổ quốc (0.500đ)",
+            detail: "Đẩy mạnh xây dựng Đảng, {{Nhà nước pháp quyền}} và hệ thống chính trị; nâng cao sức mạnh mọi mặt; kiên quyết, kiên trì bảo vệ {{độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ}} và chế độ XHCN."
           },
           {
-            head: "Về xây dựng Đảng và hệ thống chính trị",
-            detail: "Nhận thức lý luận về {{chủ nghĩa xã hội và con đường đi lên chủ nghĩa xã hội}} ngày càng sáng tỏ; công tác {{xây dựng, chỉnh đốn Đảng}} và phòng, chống tham nhũng, tiêu cực đạt kết quả quan trọng."
+            head: "Mở rộng đối ngoại, nâng cao vị thế và uy tín quốc tế (0.500đ)",
+            detail: "Quan hệ đối ngoại ngày càng {{mở rộng và đi vào chiều sâu}}; {{vị thế và uy tín của Việt Nam}} trên trường quốc tế được nâng cao."
           }
         ]
       },
       {
-        title: "2. Phương hướng, nhiệm vụ phát huy thành tựu trong thực hiện Nghị quyết Đại hội XIII (2021–2026)",
-        chain: "Xây dựng, chỉnh đốn Đảng ➔ Đổi mới mô hình tăng trưởng ➔ Văn hóa, con người & an sinh ➔ Quốc phòng & đối ngoại ➔ Ba đột phá chiến lược",
+        title: "2. Liên hệ đối với sinh viên (1.500 Points — Biểu điểm chấm thi chính thức của Bộ môn)",
+        note: "⚠️ Mẹo ăn trọn điểm: Đề hỏi vế sau về ĐH XIII (2021–2026) nhưng đáp án chấm thi của Trưởng bộ môn lại chấm phần Liên hệ sinh viên (1.5đ). Khi đi thi hãy viết đủ 3 ý Liên hệ sinh viên này + kèm vài dòng ĐH XIII ở mục 3 bên dưới!",
+        chain: "Chấp hành Đảng & Pháp luật (0.5đ) ➔ Đạo đức HCM: Cần, kiệm, liêm, chính (0.5đ) ➔ Chuyên môn, KH-CN & Nhận thức ĐLDT + CNXH (0.5đ)",
+        items: [
+          {
+            head: "Chấp hành chủ trương của Đảng, pháp luật Nhà nước (0.500đ)",
+            detail: "Chấp hành nghiêm {{đường lối, chủ trương, chính sách của Đảng}} và {{pháp luật của Nhà nước}}."
+          },
+          {
+            head: "Rèn luyện theo tấm gương đạo đức Hồ Chí Minh (0.500đ)",
+            detail: "Thường xuyên học tập, rèn luyện theo đạo đức Hồ Chí Minh: {{cần, kiệm, liêm, chính}}."
+          },
+          {
+            head: "Trau dồi chuyên môn, KH-CN và nhận thức chính trị đúng đắn (0.500đ)",
+            detail: "Trau dồi {{chuyên môn nghiệp vụ}}, tiếp thu {{khoa học, công nghệ tiên tiến}}; nhận thức đúng về {{độc lập dân tộc gắn liền với CNXH}}, vai trò lãnh đạo của Đảng và {{đại đoàn kết toàn dân tộc}}."
+          }
+        ]
+      },
+      {
+        title: "3. [Dự phòng sát câu hỏi] Nhiệm vụ Đảng cần làm theo NQ Đại hội XIII (2021–2026)",
+        chain: "Xây dựng, chỉnh đốn Đảng ➔ Tăng trưởng dựa trên KH-CN & chuyển đổi số ➔ Văn hóa, QP-AN & đối ngoại ➔ 3 đột phá chiến lược",
         items: [
           {
             head: "Xây dựng, chỉnh đốn Đảng và hệ thống chính trị",
-            detail: "Xây dựng Đảng, Nhà nước và hệ thống chính trị {{trong sạch, vững mạnh toàn diện}}; kiên quyết, kiên trì {{phòng, chống tham nhũng, lãng phí, tiêu cực}}."
+            detail: "Xây dựng Đảng {{trong sạch, vững mạnh toàn diện}}; kiên quyết {{phòng, chống tham nhũng, tiêu cực}}."
           },
           {
-            head: "Đổi mới mô hình tăng trưởng, cơ cấu lại nền kinh tế",
-            detail: "Đẩy mạnh công nghiệp hóa, hiện đại hóa dựa trên {{khoa học – công nghệ, đổi mới sáng tạo và chuyển đổi số}}; phát triển {{kinh tế số, kinh tế xanh, kinh tế tuần hoàn}}."
+            head: "Đổi mới mô hình tăng trưởng kinh tế",
+            detail: "Đẩy mạnh CNH, HĐH dựa trên {{khoa học – công nghệ, đổi mới sáng tạo và chuyển đổi số}}."
           },
           {
-            head: "Phát triển văn hóa, con người và bảo đảm an sinh xã hội",
-            detail: "Khơi dậy tinh thần yêu nước, ý chí tự cường và {{khát vọng phát triển đất nước phồn vinh, hạnh phúc}}; nâng cao chất lượng giáo dục, y tế và {{đời sống nhân dân}}."
-          },
-          {
-            head: "Tăng cường quốc phòng, an ninh và nâng cao hiệu quả đối ngoại",
-            detail: "Giữ vững độc lập, tự chủ; bảo vệ vững chắc Tổ quốc {{từ sớm, từ xa}}; chủ động, tích cực {{hội nhập quốc tế toàn diện, sâu rộng}}."
+            head: "Phát triển văn hóa, giữ vững quốc phòng – an ninh và đối ngoại",
+            detail: "Khơi dậy {{khát vọng phát triển đất nước phồn vinh, hạnh phúc}}; bảo vệ vững chắc Tổ quốc và {{hội nhập quốc tế sâu rộng}}."
           },
           {
             head: "Thực hiện đồng bộ ba đột phá chiến lược",
-            detail: "Hoàn thiện đồng bộ {{thể chế phát triển}}; phát triển {{nguồn nhân lực chất lượng cao}}; xây dựng hệ thống {{kết cấu hạ tầng đồng bộ, hiện đại}}."
+            detail: "Hoàn thiện {{thể chế phát triển}}, phát triển {{nguồn nhân lực chất lượng cao}} và xây dựng {{kết cấu hạ tầng đồng bộ, hiện đại}}."
           }
         ]
       }
@@ -1758,7 +1946,12 @@ let state = {
   mcqView: 'focus',
   mcqIndex: 0,
   mcqOrder: mcqList.map(q => q.id),
+  mcqOptionOrders: {},
+  mcqShuffleMode: 'original', // 'original' | 'full' | 'questions' | 'smart'
+  mcqShuffleOpts: false,
+  lockAllCorrectAtD: true,
   mobilePaletteOpen: false,
+  shortOrder: shortList.map(s => s.id),
   shortView: 'read', // 'read' | 'cloze' | 'blind' | 'flashcard'
   fcShortIdx: 0,
   fcShortFlipped: false,
@@ -1767,6 +1960,44 @@ let state = {
   essayId: 76,
   essayMode: 'full' // 'full' | 'keywords' | 'mask'
 };
+
+function fisherYates(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function isValidIdPermutation(arr, sourceList) {
+  if (!Array.isArray(arr) || arr.length !== sourceList.length) return false;
+  const expected = new Set(sourceList.map(x => x.id));
+  const seen = new Set(arr);
+  if (seen.size !== expected.size) return false;
+  for (const id of expected) {
+    if (!seen.has(id)) return false;
+  }
+  return true;
+}
+
+function isOriginalIdOrder(arr, sourceList) {
+  return arr.length === sourceList.length && arr.every((id, idx) => id === sourceList[idx].id);
+}
+
+function avoidLeadingId(orderArr, getVisibleIdsFn, avoidId) {
+  if (avoidId === undefined) return orderArr;
+  const visible = getVisibleIdsFn(orderArr);
+  if (visible.length <= 1 || visible[0] !== avoidId) return orderArr;
+  const pickIdx = 1 + Math.floor(Math.random() * (visible.length - 1));
+  const swapId = visible[pickIdx];
+  const a = orderArr.indexOf(avoidId);
+  const b = orderArr.indexOf(swapId);
+  if (a !== -1 && b !== -1) {
+    [orderArr[a], orderArr[b]] = [orderArr[b], orderArr[a]];
+  }
+  return orderArr;
+}
 
 function initApp() {
   try {
@@ -1778,11 +2009,43 @@ function initApp() {
       state.shortStatus = p.shortStatus || {};
       state.essayRead = p.essayRead || {};
       state.theme = p.theme || 'light';
+
+      if (isValidIdPermutation(p.mcqOrder, mcqList)) {
+        state.mcqOrder = p.mcqOrder;
+      }
+      if (p.mcqOptionOrders && typeof p.mcqOptionOrders === 'object') {
+        const cleanOpts = {};
+        Object.keys(p.mcqOptionOrders).forEach(k => {
+          const v = p.mcqOptionOrders[k];
+          if (Array.isArray(v) && v.length === 4 && [0, 1, 2, 3].every(i => v.includes(i))) {
+            cleanOpts[k] = v;
+          }
+        });
+        state.mcqOptionOrders = cleanOpts;
+      }
+      if (['original', 'full', 'questions', 'smart'].includes(p.mcqShuffleMode)) {
+        state.mcqShuffleMode = p.mcqShuffleMode;
+      }
+      if (typeof p.mcqShuffleOpts === 'boolean') {
+        state.mcqShuffleOpts = p.mcqShuffleOpts;
+      } else {
+        state.mcqShuffleOpts = Object.keys(state.mcqOptionOrders).length > 0;
+      }
+      if (typeof p.lockAllCorrectAtD === 'boolean') {
+        state.lockAllCorrectAtD = p.lockAllCorrectAtD;
+      }
+      if (Number.isInteger(p.mcqIndex) && p.mcqIndex >= 0) {
+        state.mcqIndex = p.mcqIndex;
+      }
+      if (isValidIdPermutation(p.shortOrder, shortList)) {
+        state.shortOrder = p.shortOrder;
+      }
     }
   } catch (e) {}
 
   applyThemeUI();
   updateStats();
+  updateShortAuxBtn();
   renderMcqTab();
   renderShortTab();
   renderEssayTab();
@@ -1796,7 +2059,14 @@ function saveApp() {
       mcqStarred: state.mcqStarred,
       shortStatus: state.shortStatus,
       essayRead: state.essayRead,
-      theme: state.theme
+      theme: state.theme,
+      mcqOrder: state.mcqOrder,
+      mcqOptionOrders: state.mcqOptionOrders,
+      mcqShuffleMode: state.mcqShuffleMode,
+      mcqShuffleOpts: state.mcqShuffleOpts,
+      lockAllCorrectAtD: state.lockAllCorrectAtD,
+      mcqIndex: state.mcqIndex,
+      shortOrder: state.shortOrder
     }));
   } catch (e) {}
   updateStats();
@@ -1846,9 +2116,9 @@ function switchTab(tab, btn) {
 // ============================================================================
 // PHẦN 1: TRẮC NGHIỆM (CHẾ ĐỘ TẬP TRUNG + BẢNG PHẢN XẠ 3 GIÂY + DANH SÁCH)
 // ============================================================================
-function getFilteredMcqIds() {
+function getFilteredMcqIds(orderArr = state.mcqOrder) {
   const f = document.getElementById('mcq-filter').value;
-  return state.mcqOrder.filter(id => {
+  return orderArr.filter(id => {
     const q = mcqList.find(x => x.id === id);
     const ua = state.mcqAnswers[id];
     if (f === 'wrong') return ua !== undefined && ua !== q.ans;
@@ -1856,6 +2126,74 @@ function getFilteredMcqIds() {
     if (f === 'starred') return !!state.mcqStarred[id];
     return true;
   });
+}
+
+function isAllCorrectOption(optText) {
+  const t = (optText || '').trim().toLowerCase();
+  return t.includes('tất cả') && t.includes('đúng');
+}
+
+function buildShuffledOptOrder(q, lockAllCorrectAtD) {
+  const indices = q.opts.map((_, i) => i);
+  if (lockAllCorrectAtD && indices.length === 4 && isAllCorrectOption(q.opts[3])) {
+    return [...fisherYates([0, 1, 2]), 3];
+  }
+  return fisherYates(indices);
+}
+
+function regenerateAllMcqOptOrders() {
+  const next = {};
+  mcqList.forEach(q => {
+    next[q.id] = buildShuffledOptOrder(q, state.lockAllCorrectAtD);
+  });
+  state.mcqOptionOrders = next;
+}
+
+function getMcqOptOrder(qId) {
+  if (!state.mcqShuffleOpts) return [0, 1, 2, 3];
+  const saved = state.mcqOptionOrders && state.mcqOptionOrders[qId];
+  if (Array.isArray(saved) && saved.length === 4 && [0, 1, 2, 3].every(i => saved.includes(i))) {
+    return saved;
+  }
+  return [0, 1, 2, 3];
+}
+
+function getDynamicKwA(q) {
+  const optOrder = getMcqOptOrder(q.id);
+  const dispAnsIdx = optOrder.indexOf(q.ans);
+  const dispLetter = ['A', 'B', 'C', 'D'][dispAnsIdx];
+  return q.kwA.replace(/^[ABCD]\.\s*/, `${dispLetter}. `);
+}
+
+function getCurrentVisibleMcqId() {
+  const ids = getFilteredMcqIds();
+  if (!ids.length) return undefined;
+  const idx = Math.max(0, Math.min(state.mcqIndex, ids.length - 1));
+  return ids[idx];
+}
+
+function buildSmartMcqOrder(avoidId) {
+  const wrong = [];
+  const unanswered = [];
+  const correct = [];
+
+  mcqList.forEach(q => {
+    const ua = state.mcqAnswers[q.id];
+    if (ua !== undefined && ua !== q.ans) wrong.push(q.id);
+    else if (ua === undefined) unanswered.push(q.id);
+    else correct.push(q.id);
+  });
+
+  const bWrong = fisherYates(wrong);
+  const bUnans = fisherYates(unanswered);
+  const bCorrect = fisherYates(correct);
+
+  const firstNonEmptyBucket = [bWrong, bUnans, bCorrect].find(b => getFilteredMcqIds(b).length > 0);
+  if (firstNonEmptyBucket) {
+    avoidLeadingId(firstNonEmptyBucket, getFilteredMcqIds, avoidId);
+  }
+
+  return [...bWrong, ...bUnans, ...bCorrect];
 }
 
 function setMcqView(v) {
@@ -1883,24 +2221,118 @@ function toggleMobilePalette() {
 
 function applyMcqFilter() {
   state.mcqIndex = 0;
+  saveApp();
   renderMcqTab();
 }
 
-function shuffleMcqQuestions() {
-  state.mcqOrder = [...state.mcqOrder].sort(() => Math.random() - 0.5);
+function setMcqShuffleMode(mode) {
+  const currentQId = getCurrentVisibleMcqId();
+  state.mcqShuffleMode = mode;
+
+  if (mode === 'original') {
+    state.mcqOrder = mcqList.map(q => q.id);
+    state.mcqShuffleOpts = false;
+    state.mcqOptionOrders = {};
+  } else if (mode === 'questions') {
+    state.mcqOrder = avoidLeadingId(fisherYates(state.mcqOrder), getFilteredMcqIds, currentQId);
+    state.mcqShuffleOpts = false;
+    state.mcqOptionOrders = {};
+  } else if (mode === 'full') {
+    state.mcqOrder = avoidLeadingId(fisherYates(state.mcqOrder), getFilteredMcqIds, currentQId);
+    state.mcqShuffleOpts = true;
+    regenerateAllMcqOptOrders();
+  } else if (mode === 'smart') {
+    state.mcqOrder = buildSmartMcqOrder(currentQId);
+    if (state.mcqShuffleOpts) {
+      regenerateAllMcqOptOrders();
+    }
+  }
+
   state.mcqIndex = 0;
+  saveApp();
   renderMcqTab();
+}
+
+function quickShuffleMcq() {
+  if (state.mcqShuffleMode === 'original') {
+    setMcqShuffleMode('full');
+  } else {
+    setMcqShuffleMode(state.mcqShuffleMode);
+  }
+}
+
+function toggleMcqOptShuffle() {
+  state.mcqShuffleOpts = !state.mcqShuffleOpts;
+  if (state.mcqShuffleOpts) {
+    regenerateAllMcqOptOrders();
+    if (state.mcqShuffleMode === 'questions') {
+      state.mcqShuffleMode = 'full';
+    }
+  } else {
+    state.mcqOptionOrders = {};
+    if (state.mcqShuffleMode === 'full') {
+      state.mcqShuffleMode = 'questions';
+    }
+  }
+  saveApp();
+  renderMcqTab();
+}
+
+function toggleLockAllCorrectD() {
+  state.lockAllCorrectAtD = !state.lockAllCorrectAtD;
+  if (state.mcqShuffleOpts) {
+    mcqList.forEach(q => {
+      if (isAllCorrectOption(q.opts[3])) {
+        state.mcqOptionOrders[q.id] = buildShuffledOptOrder(q, state.lockAllCorrectAtD);
+      }
+    });
+  }
+  saveApp();
+  renderMcqTab();
+}
+
+function updateMcqShuffleUI() {
+  ['original', 'full', 'questions', 'smart'].forEach(m => {
+    const el = document.getElementById('shuf-mode-' + m);
+    if (el) el.classList.toggle('active', state.mcqShuffleMode === m);
+  });
+
+  const optBtn = document.getElementById('btn-toggle-opt-shuffle');
+  if (optBtn) {
+    optBtn.classList.toggle('active', state.mcqShuffleOpts);
+    optBtn.textContent = state.mcqShuffleOpts ? '🎲 Đang đảo A–D' : '🎲 Đảo A–D';
+  }
+
+  const lockBtn = document.getElementById('btn-toggle-lock-d');
+  if (lockBtn) {
+    lockBtn.classList.toggle('active', state.lockAllCorrectAtD);
+    lockBtn.classList.toggle('dimmed', !state.mcqShuffleOpts);
+    lockBtn.textContent = state.lockAllCorrectAtD ? '🔒 Giữ "Tất cả đúng" ở D' : '🔓 Đảo cả "Tất cả đúng"';
+  }
+
+  const quickBtn = document.getElementById('btn-shuffle');
+  if (quickBtn) {
+    if (state.mcqShuffleMode === 'original') quickBtn.textContent = '🔀 Đảo';
+    else quickBtn.textContent = '🔀 Đảo lại';
+  }
 }
 
 function resetMcq() {
   if (!confirm("Làm lại toàn bộ 45 câu trắc nghiệm từ đầu?")) return;
   state.mcqAnswers = {};
   state.mcqIndex = 0;
+  if (state.mcqShuffleOpts) {
+    regenerateAllMcqOptOrders();
+  }
+  if (state.mcqShuffleMode === 'smart') {
+    state.mcqOrder = buildSmartMcqOrder();
+  }
   saveApp();
   renderMcqTab();
 }
 
 function renderMcqTab() {
+  updateMcqShuffleUI();
   if (state.mcqView === 'focus') {
     renderMcqFocus();
     renderMcqPalette();
@@ -1932,12 +2364,15 @@ function renderMcqFocus() {
   const answered = ua !== undefined;
   const starred = !!state.mcqStarred[q.id];
   const letters = ['A', 'B', 'C', 'D'];
+  const optOrder = getMcqOptOrder(q.id);
+  const dynKwA = getDynamicKwA(q);
 
   box.innerHTML = `
     <div class="focus-top">
-      <div style="display:flex; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <span class="q-num-pill">Câu ${q.id} / 45</span>
         <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">(${state.mcqIndex + 1}/${ids.length})</span>
+        ${state.mcqShuffleOpts ? `<span class="mini-status-pill shuffled">🎲 Đảo A–D</span>` : ''}
       </div>
       <button class="icon-btn" style="padding:6px 10px; font-size:0.8rem; ${starred ? 'border-color:#f59e0b; color:#d97706;' : ''}" onclick="toggleStar(${q.id})">
         ${starred ? '⭐ Đã lưu' : '☆ Lưu câu khó'}
@@ -1947,14 +2382,15 @@ function renderMcqFocus() {
     <div class="q-text-large">${q.q}</div>
 
     <div class="opt-grid">
-      ${q.opts.map((opt, idx) => {
+      ${optOrder.map((origIdx, dispIdx) => {
+        const opt = q.opts[origIdx];
         let cls = 'opt-item';
         if (answered) {
-          if (idx === q.ans) cls += ' correct';
-          else if (idx === ua && ua !== q.ans) cls += ' wrong';
+          if (origIdx === q.ans) cls += ' correct';
+          else if (origIdx === ua && ua !== q.ans) cls += ' wrong';
         }
-        return `<button class="${cls}" onclick="pickMcq(${q.id}, ${idx})">
-          <span class="opt-key">${letters[idx]}</span>
+        return `<button class="${cls}" onclick="pickMcq(${q.id}, ${origIdx})">
+          <span class="opt-key">${letters[dispIdx]}</span>
           <span style="flex:1;">${opt}</span>
         </button>`;
       }).join('')}
@@ -1968,7 +2404,7 @@ function renderMcqFocus() {
         <div class="memory-chip-row">
           <span class="kw-tag">🔍 ${q.kwQ}</span>
           <strong>➔</strong>
-          <span class="ans-tag">✅ ${q.kwA}</span>
+          <span class="ans-tag">✅ ${dynKwA}</span>
         </div>
       </div>
     ` : ''}
@@ -1988,7 +2424,8 @@ function renderMcqPalette() {
   const currentId = ids[state.mcqIndex];
   const grid = document.getElementById('mcq-palette-grid');
 
-  grid.innerHTML = mcqList.map(q => {
+  grid.innerHTML = state.mcqOrder.map(id => {
+    const q = mcqList.find(x => x.id === id);
     const ua = state.mcqAnswers[q.id];
     let cls = 'p-cell';
     if (q.id === currentId) cls += ' current';
@@ -1998,6 +2435,23 @@ function renderMcqPalette() {
     if (state.mcqStarred[q.id]) cls += ' starred';
     return `<button class="${cls}" onclick="jumpToMcq(${q.id})">${q.id}</button>`;
   }).join('');
+
+  const badge = document.getElementById('palette-order-badge');
+  if (badge) {
+    const wrongCnt = mcqList.filter(q => state.mcqAnswers[q.id] !== undefined && state.mcqAnswers[q.id] !== q.ans).length;
+    const unansCnt = mcqList.filter(q => state.mcqAnswers[q.id] === undefined).length;
+    if (state.mcqShuffleMode === 'original' && !state.mcqShuffleOpts) {
+      badge.textContent = '📋 Thứ tự gốc (1 → 45)';
+    } else if (state.mcqShuffleMode === 'original' && state.mcqShuffleOpts) {
+      badge.textContent = '🎲 Thứ tự gốc (1 → 45) • Đảo A–D';
+    } else if (state.mcqShuffleMode === 'questions') {
+      badge.textContent = '🔀 Đảo ngẫu nhiên 45 câu';
+    } else if (state.mcqShuffleMode === 'full') {
+      badge.textContent = '🎲 Đảo đề + Đảo đáp án A–D';
+    } else if (state.mcqShuffleMode === 'smart') {
+      badge.textContent = `🎯 Ưu tiên: ${wrongCnt} sai • ${unansCnt} chưa làm${state.mcqShuffleOpts ? ' • Đảo A–D' : ''}`;
+    }
+  }
 }
 
 function pickMcq(qId, idx) {
@@ -2015,6 +2469,12 @@ function toggleStar(qId) {
 
 function stepMcq(delta) {
   state.mcqIndex += delta;
+  const ids = getFilteredMcqIds();
+  if (ids.length) {
+    if (state.mcqIndex >= ids.length) state.mcqIndex = 0;
+    if (state.mcqIndex < 0) state.mcqIndex = ids.length - 1;
+  }
+  saveApp();
   renderMcqFocus();
   renderMcqPalette();
 }
@@ -2028,6 +2488,7 @@ function jumpToMcq(qId) {
     pos = state.mcqOrder.indexOf(qId);
   }
   state.mcqIndex = pos;
+  saveApp();
   renderMcqFocus();
   renderMcqPalette();
   if (window.innerWidth <= 960) {
@@ -2040,6 +2501,7 @@ function renderMcqReflex() {
   const container = document.getElementById('mcq-reflex-layout');
   container.innerHTML = ids.map(id => {
     const q = mcqList.find(x => x.id === id);
+    const dynKwA = getDynamicKwA(q);
     return `<div class="reflex-card">
       <div class="reflex-top">
         <span>CÂU ${q.id}</span>
@@ -2048,7 +2510,7 @@ function renderMcqReflex() {
       <div class="reflex-pair">
         <span class="kw-tag">${q.kwQ}</span>
         <span>➔</span>
-        <span class="ans-tag">${q.kwA}</span>
+        <span class="ans-tag">${dynKwA}</span>
       </div>
       <div style="font-size:0.83rem; color:var(--text-muted); border-top:1px dashed var(--border); padding-top:6px;">
         <strong>Câu hỏi gốc:</strong> ${q.q}
@@ -2065,21 +2527,24 @@ function renderMcqListAll() {
     const q = mcqList.find(x => x.id === id);
     const ua = state.mcqAnswers[q.id];
     const answered = ua !== undefined;
+    const optOrder = getMcqOptOrder(q.id);
+    const dynKwA = getDynamicKwA(q);
     return `<div class="focus-card" style="padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <span class="q-num-pill">Câu ${q.id}</span>
-        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">⚡ ${q.kwQ} ➔ ${q.kwA}</span>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">⚡ ${q.kwQ} ➔ ${dynKwA}</span>
       </div>
       <div style="font-weight:700; font-size:1rem; margin-bottom:12px;">${q.q}</div>
       <div class="opt-grid">
-        ${q.opts.map((opt, idx) => {
+        ${optOrder.map((origIdx, dispIdx) => {
+          const opt = q.opts[origIdx];
           let cls = 'opt-item';
           if (answered) {
-            if (idx === q.ans) cls += ' correct';
-            else if (idx === ua && ua !== q.ans) cls += ' wrong';
+            if (origIdx === q.ans) cls += ' correct';
+            else if (origIdx === ua && ua !== q.ans) cls += ' wrong';
           }
-          return `<button class="${cls}" style="padding:10px 12px;" onclick="pickMcq(${q.id}, ${idx})">
-            <span class="opt-key">${letters[idx]}</span>
+          return `<button class="${cls}" style="padding:10px 12px;" onclick="pickMcq(${q.id}, ${origIdx})">
+            <span class="opt-key">${letters[dispIdx]}</span>
             <span style="flex:1;">${opt}</span>
           </button>`;
         }).join('')}
@@ -2097,11 +2562,12 @@ window.addEventListener('keydown', (e) => {
   const ids = getFilteredMcqIds();
   if (!ids.length) return;
   const qId = ids[state.mcqIndex];
+  const optOrder = getMcqOptOrder(qId);
 
-  if (['1', 'a', 'A'].includes(e.key)) pickMcq(qId, 0);
-  if (['2', 'b', 'B'].includes(e.key)) pickMcq(qId, 1);
-  if (['3', 'c', 'C'].includes(e.key)) pickMcq(qId, 2);
-  if (['4', 'd', 'D'].includes(e.key)) pickMcq(qId, 3);
+  if (['1', 'a', 'A'].includes(e.key)) pickMcq(qId, optOrder[0]);
+  if (['2', 'b', 'B'].includes(e.key)) pickMcq(qId, optOrder[1]);
+  if (['3', 'c', 'C'].includes(e.key)) pickMcq(qId, optOrder[2]);
+  if (['4', 'd', 'D'].includes(e.key)) pickMcq(qId, optOrder[3]);
   if (e.key === 'ArrowRight') stepMcq(1);
   if (e.key === 'ArrowLeft') stepMcq(-1);
 });
@@ -2149,6 +2615,10 @@ function setShortView(v) {
 }
 
 function updateShortAuxBtn() {
+  const origBtn = document.getElementById('btn-short-orig');
+  if (origBtn) {
+    origBtn.style.display = isOriginalIdOrder(state.shortOrder, shortList) ? 'none' : 'inline-flex';
+  }
   const btn = document.getElementById('btn-short-aux');
   if (!btn) return;
   if (state.shortView === 'cloze') {
@@ -2172,13 +2642,49 @@ function toggleShortAux() {
   renderShortTab();
 }
 
-function getFilteredShortList() {
+function onShortFilterChange() {
+  state.fcShortIdx = 0;
+  state.fcShortFlipped = false;
+  renderShortTab();
+}
+
+function shuffleShortQuestions() {
+  const curList = getFilteredShortList();
+  const curId = (state.shortView === 'flashcard' && curList[state.fcShortIdx])
+    ? curList[state.fcShortIdx].id
+    : (curList[0] ? curList[0].id : undefined);
+
+  state.shortOrder = avoidLeadingId(
+    fisherYates(state.shortOrder),
+    (ord) => getFilteredShortList(ord).map(x => x.id),
+    curId
+  );
+  state.fcShortIdx = 0;
+  state.fcShortFlipped = false;
+  saveApp();
+  updateShortAuxBtn();
+  renderShortTab();
+}
+
+function resetShortOrder() {
+  state.shortOrder = shortList.map(s => s.id);
+  state.fcShortIdx = 0;
+  state.fcShortFlipped = false;
+  saveApp();
+  updateShortAuxBtn();
+  renderShortTab();
+}
+
+function getFilteredShortList(orderArr = state.shortOrder) {
   const f = document.getElementById('short-group-filter').value;
-  return shortList.filter(s => {
-    if (f === 'g1' || f === 'g2' || f === 'g3') return s.grp === f;
-    if (f === 'unmastered') return state.shortStatus[s.id] !== 'mastered';
-    return true;
-  });
+  return orderArr
+    .map(id => shortList.find(s => s.id === id))
+    .filter(s => {
+      if (!s) return false;
+      if (f === 'g1' || f === 'g2' || f === 'g3') return s.grp === f;
+      if (f === 'unmastered') return state.shortStatus[s.id] !== 'mastered';
+      return true;
+    });
 }
 
 function formatShortAnswerHtml(ansText, mode, openAll) {
@@ -2357,6 +2863,7 @@ function renderEssayTab() {
             <div>${sec.title}</div>
             ${sec.chain ? `<div style="font-size:0.79rem; font-weight:600; color:var(--text-secondary); margin-top:3px;">🔑 Công thức nhớ: ${sec.chain}</div>` : ''}
           </div>
+          ${sec.note ? `<div class="warning-banner" style="margin-bottom:12px;">${sec.note}</div>` : ''}
           <div class="essay-dash-list">
             ${sec.items.map(it => `
               <div class="essay-dash-item ${isMask ? 'clickable masked' : ''}" ${isMask ? 'onclick="this.classList.toggle(\'masked\')"' : ''}>

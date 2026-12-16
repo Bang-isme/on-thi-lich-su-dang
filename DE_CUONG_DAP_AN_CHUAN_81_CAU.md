@@ -143,21 +143,21 @@
 
 ---
 
-### Câu 77. Trình bày một số bài học kinh nghiệm trong cuộc kháng chiến chống Mỹ, cứu nước của nhân dân Việt Nam (1954-1975). Theo anh (chị) Đảng phải làm gì để tiếp tục kế thừa, phát huy những bài học đó trong bối cảnh hiện nay.
+### Câu 77. Phân tích vai trò lãnh đạo của Đảng trong cuộc kháng chiến chống Mỹ, cứu nước (1954–1975). Liên hệ trách nhiệm của sinh viên hiện nay.
 
-**1. Một số bài học kinh nghiệm trong cuộc kháng chiến chống Mỹ, cứu nước (1954–1975):**
-> *🔑 Công thức nhớ: Ngọn cờ ĐLDT & CNXH → Phương pháp đấu tranh tổng hợp (3 mũi, 3 vùng) → Tổ chức chiến đấu giỏi → Xây dựng Đảng, lực lượng & đoàn kết quốc tế*
-- **Một là, giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội:** Kết hợp chặt chẽ **hai nhiệm vụ chiến lược ở hai miền Nam – Bắc** nhằm huy động sức mạnh **toàn dân đánh Mỹ, cả nước đánh Mỹ**.
-- **Hai là, tìm ra phương pháp đấu tranh đúng đắn, sáng tạo:** Thực hiện **khởi nghĩa toàn dân và chiến tranh nhân dân**; sử dụng **phương pháp cách mạng tổng hợp** (kết hợp đấu tranh **quân sự, chính trị, ngoại giao**; đánh địch bằng **ba mũi giáp công** trên **ba vùng chiến lược**).
-- **Ba là, phải có công tác tổ chức chiến đấu giỏi:** Phát huy năng lực chỉ đạo của **các cấp bộ Đảng và các cấp chi ủy quân đội**; thực hiện **giành thắng lợi từng bước đến thắng lợi hoàn toàn**.
-- **Bốn là, hết sức coi trọng công tác xây dựng Đảng, xây dựng lực lượng và đoàn kết quốc tế:** Chú trọng **xây dựng Đảng**, xây dựng **lực lượng cách mạng ở miền Nam** và cả nước; tranh thủ tối đa **sự đồng tình, ủng hộ của quốc tế**.
+**1. Vai trò lãnh đạo của Đảng trong cuộc kháng chiến chống Mỹ, cứu nước (2.000 Points — Chuẩn đáp án chấm thi):**
+> *🔑 Công thức nhớ: Đường lối đúng (0.5đ) → Đại đoàn kết Bắc - Nam (0.5đ) → 3 hình thức đấu tranh (0.25đ) → Dân tộc + Thời đại (0.25đ) → Nhân tố quyết định Xuân 1975 (0.5đ)*
+- **Đề ra đường lối cách mạng đúng đắn *(0.500đ)*:** Xác định **hai nhiệm vụ chiến lược**: **Cách mạng XHCN ở miền Bắc** và **Cách mạng DTDCND ở miền Nam**; mục tiêu chung là **giải phóng miền Nam, thống nhất đất nước**.
+- **Lãnh đạo xây dựng, phát huy sức mạnh đại đoàn kết toàn dân tộc *(0.500đ)*:** Tập hợp **mọi lực lượng yêu nước**; kết hợp sức mạnh của **hậu phương miền Bắc** và **tiền tuyến miền Nam**.
+- **Lãnh đạo kết hợp các hình thức đấu tranh *(0.250đ)*:** Kết hợp đấu tranh **chính trị, quân sự và ngoại giao**; đánh bại **các chiến lược chiến tranh của Mỹ**.
+- **Kết hợp sức mạnh dân tộc với sức mạnh thời đại *(0.250đ)*:** Tranh thủ sự ủng hộ của **các nước xã hội chủ nghĩa** và **lực lượng tiến bộ trên thế giới**.
+- **Ý nghĩa và vai trò quyết định của sự lãnh đạo của Đảng *(0.500đ)*:** Sự lãnh đạo của Đảng là **nhân tố hàng đầu quyết định thắng lợi**; đỉnh cao là **Đại thắng mùa Xuân 1975**, giải phóng hoàn toàn miền Nam, thống nhất đất nước.
 
-**2. Đảng phải làm gì để tiếp tục kế thừa, phát huy những bài học đó trong bối cảnh hiện nay:**
-> *🔑 Công thức nhớ: Kiên định ĐLDT & CNXH → Lấy dân làm gốc, thế trận lòng dân → Bảo vệ Tổ quốc từ sớm, từ xa → Xây dựng Đảng & hội nhập quốc tế*
-- **Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội:** Vận dụng sáng tạo **chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh**; kết hợp chặt chẽ hai nhiệm vụ chiến lược là **xây dựng và bảo vệ Tổ quốc**.
-- **Phát huy sức mạnh đại đoàn kết toàn dân tộc:** Thực hiện quan điểm **“lấy dân làm gốc”**; xây dựng **“thế trận lòng dân”** gắn với **thế trận quốc phòng toàn dân** và **thế trận an ninh nhân dân**.
-- **Nâng cao năng lực lãnh đạo và chỉ đạo thực tiễn:** Đổi mới **phương thức lãnh đạo của Đảng**, nâng cao năng lực **dự báo chiến lược**; chủ động bảo vệ Tổ quốc **“từ sớm, từ xa”**.
-- **Tăng cường xây dựng, chỉnh đốn Đảng và hội nhập quốc tế:** Xây dựng Đảng **trong sạch, vững mạnh**, kiên quyết **phòng, chống tham nhũng, tiêu cực**; kết hợp **sức mạnh dân tộc với sức mạnh thời đại**, chủ động **hội nhập quốc tế**.
+**2. Liên hệ trách nhiệm của sinh viên hiện nay (1.500 Points — Chuẩn đáp án chấm thi):**
+> *🔑 Công thức nhớ: Nhận thức tư tưởng (0.5đ) → Học tập & rèn luyện (0.5đ) → Hành động thực tiễn (0.5đ)*
+- **Nhận thức về tư tưởng *(0.500đ)*:** Bồi dưỡng **lòng yêu nước, tự hào dân tộc**; tìm hiểu **lịch sử dân tộc, lịch sử Đảng** và truyền thống cách mạng.
+- **Học tập và rèn luyện *(0.500đ)*:** Nâng cao trình độ **chuyên môn, ngoại ngữ, tin học**; rèn luyện **đạo đức, lối sống và kỹ năng nghề nghiệp**.
+- **Hành động thực tiễn *(0.500đ)*:** **Chấp hành pháp luật**; tham gia **hoạt động xã hội, tình nguyện**; đấu tranh chống **thông tin sai trái, xuyên tạc lịch sử**; góp phần **xây dựng và bảo vệ Tổ quốc** thời kỳ hội nhập quốc tế.
 
 ---
 
@@ -199,38 +199,44 @@
 
 ### Câu 80. Phân tích những nội dung cơ bản của đường lối đổi mới toàn diện đất nước được Đảng Cộng sản Việt Nam đề ra tại Đại hội VI (1986). Nêu những bài học kinh nghiệm của Đảng đối với công cuộc phát triển đất nước hiện nay.
 
-**1. Nội dung đường lối đổi mới toàn diện (2.000 Points):**
-> *🔑 Công thức nhớ 5 Đổi mới: (1) Tư duy lý luận → (2) Chính sách kinh tế (nhiều thành phần, 3 chương trình, xóa bao cấp) → (3) Đối ngoại & kinh tế đối ngoại → (4) Quản lý của Nhà nước → (5) Lãnh đạo của Đảng*
-- **Đổi mới tư duy lý luận:** Nhận thức rõ hơn về **chủ nghĩa xã hội** và **thời kỳ quá độ lên chủ nghĩa xã hội**, xác định những đặc trưng và **quy luật khách quan** của thời kỳ quá độ. *(0.500 Points)*
-- **Đổi mới quan điểm, chính sách kinh tế:** Thừa nhận **nền kinh tế nhiều thành phần**; đổi mới cơ cấu kinh tế, tập trung thực hiện **ba chương trình kinh tế lớn: lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu**; từng bước xóa bỏ **cơ chế quản lý tập trung quan liêu, bao cấp**. *(0.500 Points)*
-- **Đổi mới chính sách đối ngoại và kinh tế đối ngoại:** Mở rộng **quan hệ kinh tế đối ngoại**, khuyến khích **đầu tư nước ngoài** và tạo điều kiện thuận lợi cho **người nước ngoài, người Việt Nam ở nước ngoài** hợp tác, kinh doanh tại Việt Nam. *(0.250 Points)*
-- **Đổi mới vai trò quản lý, điều hành của Nhà nước:** **Kiện toàn bộ máy nhà nước**; phân biệt chức năng **quản lý nhà nước về kinh tế** với chức năng **sản xuất, kinh doanh**; kết hợp **quản lý theo ngành** với **quản lý theo địa phương và vùng lãnh thổ**. *(0.250 Points)*
-- **Đổi mới nội dung và phương thức lãnh đạo của Đảng:** Nâng cao **năng lực lãnh đạo, sức chiến đấu** và **năng lực tổ chức thực tiễn** của Đảng; tăng cường **đoàn kết, thống nhất** và **đấu tranh chống tiêu cực**. *(0.500 Points)*
+**1. Nội dung đường lối đổi mới toàn diện (2.000 Points — Chuẩn đáp án chấm thi):**
+> *🔑 Công thức nhớ 5 Đổi mới: (1) Tư duy lý luận (0.5đ) → (2) Chính sách kinh tế (0.5đ) → (3) Đối ngoại & KT đối ngoại (0.25đ) → (4) Quản lý Nhà nước (0.25đ) → (5) Lãnh đạo của Đảng (0.5đ)*
+- **Đổi mới tư duy lý luận *(0.500đ)*:** Nhận thức rõ hơn về **chủ nghĩa xã hội** và **thời kỳ quá độ lên CNXH**; xác định **đặc trưng và quy luật khách quan** của thời kỳ quá độ.
+- **Đổi mới quan điểm, chính sách kinh tế *(0.500đ)*:** Thừa nhận **nền kinh tế nhiều thành phần**; đổi mới cơ cấu kinh tế, tập trung **ba chương trình kinh tế lớn** (lương thực – thực phẩm, hàng tiêu dùng, hàng xuất khẩu); từng bước xóa bỏ **cơ chế tập trung quan liêu, bao cấp**.
+- **Đổi mới chính sách đối ngoại và kinh tế đối ngoại *(0.250đ)*:** Mở rộng **quan hệ kinh tế đối ngoại**, khuyến khích **đầu tư nước ngoài**; tạo thuận lợi cho **người nước ngoài, người Việt Nam ở nước ngoài** hợp tác, kinh doanh tại Việt Nam.
+- **Đổi mới vai trò quản lý, điều hành của Nhà nước *(0.250đ)*:** **Kiện toàn bộ máy nhà nước**; phân biệt **quản lý nhà nước về kinh tế** với **sản xuất, kinh doanh**; kết hợp **quản lý theo ngành** với **địa phương và vùng lãnh thổ**.
+- **Đổi mới nội dung và phương thức lãnh đạo của Đảng *(0.500đ)*:** Nâng cao **năng lực lãnh đạo, sức chiến đấu** và **tổ chức thực tiễn** của Đảng; tăng cường **đoàn kết, thống nhất**, đấu tranh chống tiêu cực.
 
-**2. Bài học kinh nghiệm đối với công cuộc phát triển đất nước hiện nay (1.500 Points):**
-> *🔑 Công thức nhớ 5 Bài học: (1) Kiên định ĐLDT & CNXH → (2) Thực tiễn & quy luật khách quan → (3) Lấy dân làm gốc → (4) Sức mạnh dân tộc + thời đại → (5) Xây dựng Đảng & hệ thống chính trị*
-- **Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội:** Đồng thời vận dụng sáng tạo **chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh**. *(0.500 Points)*
-- **Xuất phát từ thực tiễn, tôn trọng và hành động theo quy luật khách quan:** Thường xuyên **đổi mới tư duy và phương thức lãnh đạo**. *(0.250 Points)*
-- **Lấy dân làm gốc:** Phát huy **quyền làm chủ** và **sức mạnh đại đoàn kết toàn dân tộc**. *(0.250 Points)*
-- **Kết hợp sức mạnh dân tộc với sức mạnh thời đại:** **Chủ động, tích cực hội nhập quốc tế**. *(0.250 Points)*
-- **Xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh:** Giữ vững **ổn định chính trị** và **phát huy dân chủ**. *(0.250 Points)*
+**2. Bài học kinh nghiệm đối với công cuộc phát triển đất nước hiện nay (1.500 Points — Chuẩn đáp án chấm thi):**
+> *🔑 Công thức nhớ 5 Bài học: (1) Kiên định mục tiêu (0.5đ) → (2) Thực tiễn & quy luật (0.25đ) → (3) Lấy dân làm gốc (0.25đ) → (4) Dân tộc + Thời đại (0.25đ) → (5) Xây dựng Đảng (0.25đ)*
+- **Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội *(0.500đ)*:** Đồng thời vận dụng sáng tạo **chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh**.
+- **Xuất phát từ thực tiễn, tôn trọng và hành động theo quy luật khách quan *(0.250đ)*:** Thường xuyên **đổi mới tư duy** và **phương thức lãnh đạo**.
+- **Lấy dân làm gốc *(0.250đ)*:** Phát huy **quyền làm chủ** và sức mạnh **đại đoàn kết toàn dân tộc**.
+- **Kết hợp sức mạnh dân tộc với sức mạnh thời đại *(0.250đ)*:** Chủ động, tích cực **hội nhập quốc tế**.
+- **Xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh *(0.250đ)*:** Giữ vững **ổn định chính trị** và **phát huy dân chủ**.
 
 ---
 
-### Câu 81. Trình bày những thành tựu cơ bản trong công cuộc đổi mới đất nước (1986-2021). Theo anh (chị) để phát huy những thành tựu đó trong thực hiện nghị quyết Đại hội XIII giai đoạn 2021 - 2026 Đảng ta cần phải làm gì?
+### Câu 81. Trình bày những thành tựu cơ bản trong công cuộc đổi mới đất nước (1986-2021). Theo anh (chị) để phát huy những thành tựu đó trong thực hiện Nghị quyết Đại hội XIII giai đoạn 2021 - 2026 Đảng ta cần phải làm gì?
 
-**1. Những thành tựu cơ bản trong công cuộc đổi mới đất nước (1986–2021):**
-> *🔑 Công thức nhớ: Đánh giá tổng quát (cơ đồ, tiềm lực, vị thế, uy tín) → Kinh tế (thoát khủng hoảng, KTTT định hướng XHCN) → Văn hóa – xã hội (giảm nghèo, đời sống) → Chính trị, QP-AN, đối ngoại → Xây dựng Đảng*
-- **Đánh giá tổng quát:** Đạt được những thành tựu to lớn, có ý nghĩa lịch sử: **“Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay”**.
-- **Về kinh tế:** Ra khỏi khủng hoảng kinh tế – xã hội, trở thành **nước đang phát triển có thu nhập trung bình**; từng bước hoàn thiện **thể chế kinh tế thị trường định hướng xã hội chủ nghĩa**.
-- **Về văn hóa – xã hội và con người:** Đời sống vật chất, tinh thần của nhân dân được cải thiện rõ rệt; **xóa đói, giảm nghèo** đạt thành tựu ấn tượng; **giáo dục, y tế và an sinh xã hội** phát triển tích cực.
-- **Về chính trị, quốc phòng, an ninh và đối ngoại:** Giữ vững **ổn định chính trị – xã hội**, bảo vệ vững chắc **độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ**; phá thế bao vây, cấm vận và **hội nhập quốc tế sâu rộng**.
-- **Về xây dựng Đảng và hệ thống chính trị:** Nhận thức lý luận về **chủ nghĩa xã hội và con đường đi lên chủ nghĩa xã hội** ngày càng sáng tỏ; công tác **xây dựng, chỉnh đốn Đảng** đạt kết quả quan trọng.
+**1. Thành tựu cơ bản của công cuộc đổi mới (1986–2021) (2.000 Points — Chuẩn đáp án chấm thi):**
+> *🔑 Công thức nhớ: Kinh tế thoát khủng hoảng (0.25đ) → Chính trị, QP-AN, Dân chủ, Đoàn kết (0.25đ) → Văn hóa & Đời sống (0.5đ) → Xây dựng Đảng, Nhà nước & Bảo vệ TQ (0.5đ) → Đối ngoại & Vị thế quốc tế (0.5đ)*
+- **Kinh tế thoát khủng hoảng, tăng trưởng khá *(0.250đ)*:** Ra khỏi **khủng hoảng kinh tế – xã hội** và tình trạng kém phát triển; **nền kinh tế thị trường định hướng XHCN** từng bước hình thành, phát triển.
+- **Chính trị – xã hội ổn định, mở rộng dân chủ và đại đoàn kết *(0.250đ)*:** Ổn định chính trị – xã hội, tăng cường **quốc phòng, an ninh**; phát huy, mở rộng **dân chủ XHCN**; củng cố **đại đoàn kết toàn dân tộc**.
+- **Văn hóa – xã hội phát triển, đời sống nhân dân nâng lên *(0.500đ)*:** Đạt thành tựu quan trọng; **đời sống vật chất và tinh thần** được nâng lên, một số mặt đạt trình độ **các nước phát triển trung bình**.
+- **Đẩy mạnh xây dựng Đảng, hệ thống chính trị và bảo vệ Tổ quốc *(0.500đ)*:** Đẩy mạnh xây dựng Đảng, **Nhà nước pháp quyền** và hệ thống chính trị; nâng cao sức mạnh mọi mặt; kiên quyết, kiên trì bảo vệ **độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ** và chế độ XHCN.
+- **Mở rộng đối ngoại, nâng cao vị thế và uy tín quốc tế *(0.500đ)*:** Quan hệ đối ngoại ngày càng **mở rộng và đi vào chiều sâu**; **vị thế và uy tín của Việt Nam** trên trường quốc tế được nâng cao.
 
-**2. Phương hướng, nhiệm vụ phát huy thành tựu theo Nghị quyết Đại hội XIII (2021–2026):**
-> *🔑 Công thức nhớ: Xây dựng, chỉnh đốn Đảng → Đổi mới mô hình tăng trưởng, chuyển đổi số → Văn hóa & khát vọng phồn vinh → Quốc phòng, an ninh, đối ngoại → 3 đột phá chiến lược*
-- **Đẩy mạnh xây dựng, chỉnh đốn Đảng và hệ thống chính trị:** Xây dựng Đảng và hệ thống chính trị **trong sạch, vững mạnh toàn diện**; kiên quyết, kiên trì **đấu tranh phòng, chống tham nhũng, tiêu cực**.
-- **Đổi mới mô hình tăng trưởng, cơ cấu lại nền kinh tế:** Đẩy mạnh công nghiệp hóa, hiện đại hóa dựa trên **khoa học – công nghệ, đổi mới sáng tạo và chuyển đổi số**; phát triển **kinh tế số, kinh tế xanh, kinh tế tuần hoàn**.
-- **Phát triển văn hóa, con người và bảo đảm an sinh xã hội:** Khơi dậy **khát vọng phát triển đất nước phồn vinh, hạnh phúc**; nâng cao chất lượng giáo dục, y tế và đời sống nhân dân.
-- **Tăng cường quốc phòng, an ninh và nâng cao hiệu quả đối ngoại:** Bảo vệ vững chắc Tổ quốc **“từ sớm, từ xa”**; chủ động, tích cực **hội nhập quốc tế toàn diện, sâu rộng**.
-- **Thực hiện đồng bộ ba đột phá chiến lược:** Hoàn thiện đồng bộ **thể chế phát triển (trước hết là thể chế kinh tế thị trường định hướng XHCN)**; phát triển **nguồn nhân lực chất lượng cao**; xây dựng **hệ thống kết cấu hạ tầng đồng bộ, hiện đại**.
+**2. Liên hệ đối với sinh viên (1.500 Points — Biểu điểm chấm thi chính thức của Trưởng bộ môn):**
+> *⚠️ Mẹo ăn trọn điểm: Đề hỏi vế sau về ĐH XIII (2021–2026) nhưng giấy đáp án chấm thi của Trưởng bộ môn lại chấm phần Liên hệ sinh viên (1.5đ). Khi thi hãy viết đủ 3 ý Liên hệ sinh viên này + kèm vài dòng ĐH XIII ở mục 3 bên dưới!*
+> *🔑 Công thức nhớ: Chấp hành Đảng & Pháp luật (0.5đ) → Đạo đức HCM: Cần, kiệm, liêm, chính (0.5đ) → Chuyên môn, KH-CN & Nhận thức ĐLDT + CNXH (0.5đ)*
+- **Chấp hành chủ trương của Đảng, pháp luật Nhà nước *(0.500đ)*:** Chấp hành nghiêm **đường lối, chủ trương, chính sách của Đảng** và **pháp luật của Nhà nước**.
+- **Rèn luyện theo tấm gương đạo đức Hồ Chí Minh *(0.500đ)*:** Thường xuyên học tập, rèn luyện theo đạo đức Hồ Chí Minh: **cần, kiệm, liêm, chính**.
+- **Trau dồi chuyên môn, KH-CN và nhận thức chính trị đúng đắn *(0.500đ)*:** Trau dồi **chuyên môn nghiệp vụ**, tiếp thu **khoa học, công nghệ tiên tiến**; nhận thức đúng về **độc lập dân tộc gắn liền với CNXH**, vai trò lãnh đạo của Đảng và **đại đoàn kết toàn dân tộc**.
+
+**3. [Dự phòng sát câu hỏi] Nhiệm vụ Đảng cần làm theo NQ Đại hội XIII (2021–2026):**
+> *🔑 Công thức nhớ: Xây dựng, chỉnh đốn Đảng → Tăng trưởng dựa trên KH-CN & chuyển đổi số → Văn hóa, QP-AN & đối ngoại → 3 đột phá chiến lược*
+- **Xây dựng, chỉnh đốn Đảng và hệ thống chính trị:** Xây dựng Đảng **trong sạch, vững mạnh toàn diện**; kiên quyết **phòng, chống tham nhũng, tiêu cực**.
+- **Đổi mới mô hình tăng trưởng kinh tế:** Đẩy mạnh CNH, HĐH dựa trên **khoa học – công nghệ, đổi mới sáng tạo và chuyển đổi số**.
+- **Phát triển văn hóa, giữ vững quốc phòng – an ninh và đối ngoại:** Khơi dậy **khát vọng phát triển đất nước phồn vinh, hạnh phúc**; bảo vệ vững chắc Tổ quốc và **hội nhập quốc tế sâu rộng**.
+- **Thực hiện đồng bộ ba đột phá chiến lược:** Hoàn thiện **thể chế phát triển**, phát triển **nguồn nhân lực chất lượng cao** và xây dựng **kết cấu hạ tầng đồng bộ, hiện đại**.
