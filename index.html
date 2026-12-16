@@ -709,6 +709,274 @@
       border-left: 5px solid var(--success);
     }
 
+    .scard.vague {
+      border-left: 5px solid var(--warning);
+    }
+
+    .scard.forgot {
+      border-left: 5px solid var(--danger);
+    }
+
+    .mastery-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mastery-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .m-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .m-pill:hover { border-color: var(--primary); }
+    .m-pill.ok { background: var(--success-soft); border-color: var(--success-border); color: var(--success-dark); }
+    .m-pill.vague { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning-dark); }
+    .m-pill.forgot { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-dark); }
+
+    .logic-hint-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .logic-hint-box strong {
+      color: var(--primary);
+    }
+    [data-theme="dark"] .logic-hint-box strong {
+      color: #a5b4fc;
+    }
+
+    .pair-warn-line {
+      margin-top: 4px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--warning-dark);
+    }
+
+    .srs-btn-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .srs-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+
+    .srs-btn:hover { border-color: var(--primary); }
+    .srs-btn.act-forgot { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .srs-btn.act-vague { background: var(--warning); border-color: var(--warning); color: #fff; }
+    .srs-btn.act-mastered { background: var(--success); border-color: var(--success); color: #fff; }
+
+    .recall-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .recall-input, .recall-textarea {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .recall-input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .recall-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .recall-input:focus, .recall-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .recall-result-box {
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .recall-result-box.res-ok { background: var(--success-soft); border-color: var(--success-border); }
+    .recall-result-box.res-partial { background: var(--warning-soft); border-color: var(--warning-border); }
+    .recall-result-box.res-miss { background: var(--danger-soft); border-color: var(--danger-border); }
+
+    .kw-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kw-chip-ok {
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      color: var(--success-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .kw-chip-miss {
+      background: var(--danger-soft);
+      border: 1px dashed var(--danger);
+      color: var(--danger-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .mindmap-card {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .mindmap-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: left;
+      gap: 10px;
+    }
+    [data-theme="dark"] .mindmap-toggle { color: #a5b4fc; }
+
+    .mindmap-body {
+      padding: 0 16px 14px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .mindmap-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .mindmap-box-title {
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+    }
+
+    .essay-logic-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .essay-logic-box strong { color: var(--primary); }
+    [data-theme="dark"] .essay-logic-box strong { color: #a5b4fc; }
+
+    .essay-recall-sec {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .essay-recall-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .essay-dash-item.recalled-ok {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .essay-dash-item.recalled-miss {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
     .scard-head {
       display: flex;
       justify-content: space-between;
@@ -1123,6 +1391,13 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .seg-group.seg-group-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .seg-group.seg-group-5 .seg-btn:last-child {
+        grid-column: 1 / -1;
+      }
+
       .seg-btn {
         padding: 8px 4px;
         font-size: 0.76rem;
@@ -1401,7 +1676,7 @@
     <!-- ==================== TAB 2: CÂU HỎI NGẮN (30 CÂU: 46–75) ==================== -->
     <section id="tab-short" class="tab-section">
       <div class="subbar">
-        <div class="seg-group seg-group-4">
+        <div class="seg-group seg-group-5">
           <button class="seg-btn active" id="short-view-read" onclick="setShortView('read')">
             📖 Đáp án chuẩn
           </button>
@@ -1411,8 +1686,11 @@
           <button class="seg-btn" id="short-view-blind" onclick="setShortView('blind')">
             🙈 Ẩn để tự nhớ
           </button>
+          <button class="seg-btn" id="short-view-recall" onclick="setShortView('recall')">
+            ✍️ Tự gõ nhớ
+          </button>
           <button class="seg-btn" id="short-view-flashcard" onclick="setShortView('flashcard')">
-            🗂️ Flashcard
+            🗂️ Flashcard (Ôn ngắt quãng)
           </button>
         </div>
 
@@ -1422,8 +1700,11 @@
             <option value="g1">1930–1945 (Câu 46–55)</option>
             <option value="g2">1945–1975 (Câu 56–65)</option>
             <option value="g3">Đổi mới (Câu 66–75)</option>
-            <option value="unmastered">Chưa thuộc lòng</option>
+            <option value="unmastered">Chưa thuộc chắc</option>
+            <option value="forgot">🔴 Đang hay quên</option>
+            <option value="vague">🟡 Còn mơ hồ</option>
           </select>
+          <button class="icon-btn" id="btn-short-hints" onclick="toggleShortHints()" title="Bật/tắt mẹo nhớ nhanh & câu hay nhầm">💡 Mẹo</button>
           <button class="icon-btn" id="btn-short-shuffle" onclick="shuffleShortQuestions()" title="Đảo ngẫu nhiên câu ngắn & Flashcard (Fisher-Yates)">🔀 Đảo</button>
           <button class="icon-btn" id="btn-short-orig" onclick="resetShortOrder()" style="display:none;" title="Quay về thứ tự gốc 46–75">↩️ Gốc</button>
           <button class="icon-btn" id="btn-short-aux" onclick="toggleShortAux()" style="display:none;">
@@ -1432,6 +1713,7 @@
         </div>
       </div>
 
+      <div id="short-mastery-bar" class="mastery-bar"></div>
       <div id="short-content-area"></div>
     </section>
 
@@ -1439,8 +1721,38 @@
     <section id="tab-essay" class="tab-section">
       <div class="essay-selector" id="essay-selector-bar"></div>
 
+      <div class="mindmap-card">
+        <button class="mindmap-toggle" onclick="toggleEssayMindmap()">
+          <span>🗺️ Sơ đồ tư duy chung 6 câu Tự luận (Khung chung 1.5đ + Chống nhầm)</span>
+          <span id="mindmap-arrow">▼ Mở xem</span>
+        </button>
+        <div id="essay-mindmap-body" class="mindmap-body" style="display:none;">
+          <div class="mindmap-box">
+            <div class="mindmap-box-title">🧩 1. Khuôn chung Vế 2 – Liên hệ Sinh viên (5/6 câu)</div>
+            Dùng chung cho Câu <strong>76, 77, 78, 79, 81</strong> (<code>1.5đ</code> = 3 tầng × <code>0.5đ</code>):<br/>
+            • <strong>Đầu (Tư tưởng):</strong> Yêu nước, kiên định ĐLDT &amp; CNXH, tin Đảng, chống sai trái.<br/>
+            • <strong>Thân (Học &amp; Đạo đức):</strong> Chuyên môn, ngoại ngữ, tin học/số; đạo đức HCM (<em>cần, kiệm, liêm, chính</em>).<br/>
+            • <strong>Tay (Hành động):</strong> Chấp hành pháp luật, tình nguyện, giữ bản sắc, bảo vệ Tổ quốc.
+          </div>
+          <div class="mindmap-box">
+            <div class="mindmap-box-title">⚙️ 2. Trục 5 mảng Vế 1 – Lý thuyết (Câu 77, 80, 81)</div>
+            Khi bí chữ, cứ rà lần lượt đúng 5 mảng:<br/>
+            1. <strong>Đường lối / Tư duy</strong><br/>
+            2. <strong>Kinh tế</strong> (nhiều thành phần / thoát khủng hoảng)<br/>
+            3. <strong>Văn hóa / Xã hội / Con người</strong><br/>
+            4. <strong>Đoàn kết / Quốc phòng – An ninh / Đối ngoại</strong><br/>
+            5. <strong>Xây dựng Đảng &amp; Nhà nước</strong>
+          </div>
+          <div class="mindmap-box">
+            <div class="mindmap-box-title">⚠️ 3. Chống nhầm Câu 80 vs Câu 81</div>
+            • <strong>Câu 80 (ĐH VI - 1986):</strong> Chủ trương <em>mở đầu</em> Đổi mới (ưu tiên 3 ý <code>0.5đ</code>: Tư duy, Kinh tế xóa bao cấp, Đảng) + 5 Bài học.<br/>
+            • <strong>Câu 81 (1986–2021):</strong> <em>Kết quả</em> sau 35 năm (ưu tiên 3 ý <code>0.5đ</code>: Văn hóa, Đảng/Bảo vệ TQ, Đối ngoại) + Liên hệ SV (<code>1.5đ</code>) + dự phòng ĐH XIII.
+          </div>
+        </div>
+      </div>
+
       <div class="subbar" style="max-width:960px; margin:0 auto 16px;">
-        <div class="seg-group seg-group-4">
+        <div class="seg-group seg-group-5">
           <button class="seg-btn active" id="essay-mode-full" onclick="setEssayMode('full')">
             📖 Đáp án chuẩn
           </button>
@@ -1452,6 +1764,9 @@
           </button>
           <button class="seg-btn" id="essay-mode-mask" onclick="setEssayMode('mask')">
             🙈 Che từng dòng
+          </button>
+          <button class="seg-btn" id="essay-mode-recall" onclick="setEssayMode('recall')">
+            ✍️ Tự gõ sườn ý
           </button>
         </div>
         <button class="icon-btn" id="btn-essay-mark-header" onclick="toggleEssayDone(state.essayId)">
@@ -1521,64 +1836,101 @@ const mcqList = [
 // ============================================================================
 const shortList = [
   { id: 46, grp: "g1", q: "Câu 46. Đối tượng nghiên cứu của khoa học Lịch sử Đảng Cộng sản Việt Nam.",
+    logic: "3 chữ khóa theo dòng thời gian: Ra đời ➔ Phát triển ➔ Hoạt động lãnh đạo.",
     ans: "{{Sự ra đời}}, {{phát triển}} và {{hoạt động lãnh đạo}} của Đảng qua các thời kỳ lịch sử." },
   { id: 47, grp: "g1", q: "Câu 47. Thời gian, địa điểm, thành phần dự Hội nghị thành lập Đảng Cộng sản Việt Nam.",
+    logic: "Nhớ 3 phần: 6/1–7/2/1930 • Cửu Long (Hồng Kông) • 2 ĐDCSĐ (Cửu–Cảnh) + 2 ANCSĐ (Liêm–Thiệu) + NAQ chủ trì.",
     ans: "- Thời gian: Từ ngày {{6/1 đến 7/2/1930}}.\n- Địa điểm: {{Cửu Long (Hồng Kông)}}.\n- Thành phần: 2 đại biểu Đông Dương Cộng sản Đảng ({{Trịnh Đình Cửu, Nguyễn Đức Cảnh}}), 2 đại biểu An Nam Cộng sản Đảng ({{Châu Văn Liêm, Nguyễn Thiệu}}), do {{Nguyễn Ái Quốc}} (đại biểu Quốc tế Cộng sản) chủ trì." },
   { id: 48, grp: "g1", q: "Câu 48. Cương lĩnh chính trị đầu tiên xác định nhiệm vụ chủ yếu trước mắt của cách mạng Việt Nam là gì?",
+    logic: "Mục tiêu trước mắt Cương lĩnh 2/1930: Đánh đế quốc Pháp ➔ Giành độc lập hoàn toàn.",
+    pair: "Phân biệt với Câu 49 (hỏi về LỰC LƯỢNG cách mạng).",
     ans: "{{Đánh đổ đế quốc chủ nghĩa Pháp}}, làm cho {{nước Nam hoàn toàn độc lập}}." },
   { id: 49, grp: "g1", q: "Câu 49. Cương lĩnh chính trị đầu tiên xác định lực lượng cách mạng.",
+    logic: "Nòng cốt: Công – Nông (Công nhân lãnh đạo) + Đoàn kết toàn lực lượng tiến bộ, yêu nước.",
     ans: "{{Công nhân, nông dân}} là lực lượng cơ bản, trong đó {{giai cấp công nhân lãnh đạo}}; đồng thời chủ trương {{đoàn kết tất cả các giai cấp, lực lượng tiến bộ, yêu nước}}, tập trung chống đế quốc và tay sai." },
   { id: 50, grp: "g1", q: "Câu 50. Quy luật ra đời của Đảng Cộng sản Việt Nam.",
+    logic: "Công thức 3 yếu tố đặc thù Việt Nam: Mác–Lênin + Công nhân + Yêu nước (phương Tây chỉ có 2 yếu tố đầu).",
     ans: "Kết hợp 3 yếu tố: {{Chủ nghĩa Mác - Lênin}}, {{phong trào công nhân}} và {{phong trào yêu nước}}." },
   { id: 51, grp: "g1", q: "Câu 51. Vai trò lãnh đạo của Đảng Cộng sản Đông Dương trong Luận cương Chính trị tháng 10 năm 1930.",
+    logic: "Chốt đúng 1 cụm khóa: Điều kiện cốt yếu ➔ Thắng lợi của cách mạng.",
     ans: "Sự lãnh đạo của Đảng là {{điều kiện cốt yếu}} cho {{thắng lợi của cách mạng}}." },
   { id: 52, grp: "g1", q: "Câu 52. Trong nội dung chuyển hướng chỉ đạo chiến lược của Đảng (1939-1945) xác định nhiệm vụ trung tâm của Đảng và nhân dân ta trong giai đoạn hiện tại là gì?",
+    logic: "Thế chiến II nổ ra, thời cơ đến gần ➔ dồn toàn lực chuẩn bị Khởi nghĩa vũ trang.",
     ans: "{{Xúc tiến chuẩn bị khởi nghĩa vũ trang}}." },
   { id: 53, grp: "g1", q: "Câu 53. Ý nghĩa chủ trương chuyển hướng chiến lược của Đảng ta giai đoạn 1939-1945.",
+    logic: "Mạch logic: Ngọn cờ dẫn đường ➔ Đánh Pháp, đuổi Nhật ➔ Độc lập dân tộc & Tự do nhân dân.",
     ans: "Là {{ngọn cờ dẫn đường}} cho nhân dân ta tiến lên giành thắng lợi trong sự nghiệp {{đánh Pháp, đuổi Nhật}}, giành {{độc lập cho dân tộc và tự do cho nhân dân}}." },
   { id: 54, grp: "g1", q: "Câu 54. Năm 1943, trong bản Đề cương văn hóa Việt Nam của đồng chí Trường Chinh có đề ra những nguyên tắc xây dựng nền văn hóa mới Việt Nam. Đó là những nguyên tắc nào?",
+    logic: "3 chữ 'Hóa': Dân tộc hóa – Khoa học hóa – Đại chúng hóa.",
     ans: "- {{Dân tộc hóa}}\n- {{Khoa học hóa}}\n- {{Đại chúng hóa}}" },
   { id: 55, grp: "g1", q: "Câu 55. Ý nghĩa Tuyên ngôn Độc lập ngày 2-9-1945 do Hồ Chí Minh đọc tại quảng trường Ba Đình, Hà Nội.",
+    logic: "3 vế cảm xúc: Thiên anh hùng ca ➔ Sức mạnh & Niềm tin ➔ Giành và giữ độc lập, tự do.",
     ans: "Là {{thiên anh hùng ca chiến đấu và chiến thắng}}, chứa chan {{sức mạnh và niềm tin}}, tràn đầy lòng tự hào và ý chí đấu tranh của nhân dân Việt Nam trong sự nghiệp {{giành và giữ nền độc lập, tự do}}." },
   { id: 56, grp: "g2", q: "Câu 56. Ngày 3-9-1945, trong phiên họp đầu tiên của Hội đồng Chính phủ, Hồ Chí Minh đề nghị nhiệm vụ đầu tiên về xây dựng văn hoá của nước Việt Nam độc lập là những nhiệm vụ nào?",
+    logic: "Họp 3/9/1945 hỏi riêng VĂN HÓA ➔ 2 việc: Xóa mù chữ + Giáo dục tinh thần.",
+    pair: "Khác Câu 57 (25/11/1945: 4 nhiệm vụ cấp bách toàn diện).",
     ans: "{{Chống nạn mù chữ}} và {{giáo dục lại tinh thần nhân dân}}." },
   { id: 57, grp: "g2", q: "Câu 57. Ngày 25-11-1945, BCH TW Đảng ra chỉ thị về “Kháng chiến, kiến quốc” đã nêu bốn nhiệm vụ chủ yếu và cấp bách, gồm những nhiệm vụ nào?",
+    logic: "4 việc cấp bách 1945: Giữ chính quyền – Đánh Pháp – Dẹp nội phản – Cứu dân (cải thiện đời sống).",
+    pair: "Khác Câu 56 (3/9/1945 chỉ hỏi riêng văn hóa).",
     ans: "- {{Củng cố chính quyền cách mạng}}\n- {{Chống thực dân Pháp xâm lược}}\n- {{Bài trừ nội phản}}\n- {{Cải thiện đời sống nhân dân}}" },
   { id: 58, grp: "g2", q: "Câu 58. Thời gian, địa điểm Đại hội đại biểu toàn quốc lần thứ II.",
+    logic: "Đại hội II (1951): Tháng 2/1951 (11–19/2) tại Vinh Quang, Chiêm Hóa, Tuyên Quang.",
     ans: "- Thời gian: Từ ngày {{11 đến 19/2/1951}}.\n- Địa điểm: Tại {{xã Vinh Quang, huyện Chiêm Hóa, tỉnh Tuyên Quang}}." },
   { id: 59, grp: "g2", q: "Câu 59. Thế nào là kháng chiến toàn dân?",
+    logic: "3 chữ DÂN: Sức dân, Lực dân, Tài dân ➔ Toàn dân tham gia kháng chiến.",
     ans: "Là đem toàn bộ {{sức dân, lực dân, tài dân}}, động viên {{toàn dân tích cực tham gia kháng chiến}}." },
   { id: 60, grp: "g2", q: "Câu 60. Hội nghị Geneve (Giơnevơ, Thụy Sỹ) 1954 kết thúc thắng lợi có ý nghĩa gì đối với cách mạng Việt Nam?",
+    logic: "2 ý: Mở trang sử mới (VN) + Mở đường độc lập, thống nhất (3 nước Đông Dương).",
     ans: "Mở ra {{một trang sử mới}} cho dân tộc Việt Nam, {{mở đường cho cuộc đấu tranh giành độc lập, thống nhất hoàn toàn}} cho nhân dân 3 nước Đông Dương sau này." },
   { id: 61, grp: "g2", q: "Câu 61. Hội nghị Trung ương lần thứ 15, tháng 1-1959 của Đảng đã ra nghị quyết về cách mạng miền Nam với tinh thần cơ bản là gì?",
+    logic: "TW 15 (1959) cho phép dùng vũ trang ở miền Nam: Bạo lực CM (Chính trị + Vũ trang) ➔ Khởi nghĩa giành chính quyền.",
     ans: "Tiếp tục cuộc {{cách mạng dân tộc dân chủ nhân dân}}, sử dụng {{bạo lực cách mạng}} với hai lực lượng {{chính trị và vũ trang}}, kết hợp đấu tranh chính trị với quân sự, tiến tới {{khởi nghĩa vũ trang giành chính quyền}} về tay nhân dân." },
   { id: 62, grp: "g2", q: "Câu 62. Tháng 9 năm 1960, Đại hội đại biểu toàn quốc lần thứ III của Đảng họp tại Thủ đô Hà Nội xác định đường lối chung của cách mạng Việt Nam là gì?",
+    logic: "2 chiến lược song song tại 2 miền: Bắc làm XHCN + Nam làm DTDCND ➔ Thống nhất nước nhà.",
     ans: "Đẩy mạnh {{cách mạng xã hội chủ nghĩa ở miền Bắc}}, tiến hành {{cách mạng dân tộc dân chủ nhân dân ở miền Nam}}, thực hiện {{thống nhất nước nhà}}, hoàn thành độc lập và dân chủ trong cả nước." },
   { id: 63, grp: "g2", q: "Câu 63. Tháng 9-1960, tại Đại hội đại biểu toàn quốc lần thứ III của Đảng, đã đưa ra triển vọng của cuộc kháng chiến chống Mỹ cứu nước như thế nào?",
+    logic: "2 vế niềm tin: Thắng lợi cuối cùng thuộc về ta + Nam Bắc sum họp một nhà.",
     ans: "{{Thắng lợi cuối cùng}} nhất định thuộc về nhân dân ta, {{Nam Bắc nhất định sum họp một nhà}}." },
   { id: 64, grp: "g2", q: "Câu 64. Ngày 15-2-1961, các lực lượng vũ trang ở miền Nam được thống nhất với tên gọi là gì?",
+    logic: "Từ khóa định danh: Quân giải phóng miền Nam Việt Nam.",
     ans: "{{Quân giải phóng miền Nam Việt Nam}}." },
   { id: 65, grp: "g2", q: "Câu 65. Cuộc tổng tiến công và nổi dậy Xuân 1975 diễn ra trong thời gian nào?",
+    logic: "3 mốc đếm nhanh: 55 ngày đêm (10/3–30/4/1975) • 11h30 ngày 30/4/1975 • Cắm cờ Dinh Độc Lập.",
     ans: "Diễn ra trong {{55 ngày đêm từ ngày 10/3 đến 30/4/1975}}. Vào {{11h30 phút ngày 30/4/1975}}, lá cờ cách mạng được cắm trên nóc {{Dinh Độc Lập}}, kết thúc thắng lợi cuộc kháng chiến chống Mỹ, cứu nước." },
   { id: 66, grp: "g3", q: "Câu 66. Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta hiện nay nhằm mục tiêu gì?",
+    logic: "Đúng 10 chữ vàng quen thuộc: Dân giàu, nước mạnh, dân chủ, công bằng, văn minh.",
     ans: "{{Dân giàu, nước mạnh, dân chủ, công bằng, văn minh}}." },
   { id: 67, grp: "g3", q: "Câu 67. Theo quan điểm của Đảng ta trong công nghiệp hóa, hiện đại hóa hiện nay để tăng trưởng kinh tế cần những yếu tố chủ yếu nào? Yếu tố nào là quyết định?",
+    logic: "5 yếu tố tăng trưởng: Vốn – KHCN – Con người – Cơ cấu – Thể chế (Con người là quyết định).",
+    pair: "Khác Câu 73 (hỏi 3 động lực CNH-HĐH gắn KT tri thức: KHCN, tri thức, nhân lực CLC).",
     ans: "- 5 yếu tố chủ yếu: {{Vốn}}, {{Khoa học và công nghệ}}, {{Con người}}, {{Cơ cấu kinh tế}}, {{Thể chế chính trị và quản lý nhà nước}}.\n- Yếu tố quyết định: {{Con người}}." },
   { id: 68, grp: "g3", q: "Câu 68. Nghị quyết Hội nghị Trung ương 8 (khóa XI) về chiến lược bảo vệ Tổ quốc trong thời kỳ mới xác định đối tác trong chính sách đối ngoại của Đảng ta hiện nay là gì?",
+    logic: "Công thức Đối tác: Tôn trọng độc lập, chủ quyền + Hợp tác bình đẳng, cùng có lợi.",
     ans: "Những ai {{tôn trọng độc lập, chủ quyền}}, thiết lập và mở rộng {{quan hệ hữu nghị, hợp tác bình đẳng, cùng có lợi}} với Việt Nam đều là {{đối tác}}." },
   { id: 69, grp: "g3", q: "Câu 69. Quan điểm về xây dựng văn hóa trong Nghị quyết hội nghị Trung ương IX (khóa XI) xác định trọng tâm là vấn đề gì?",
+    logic: "Trọng tâm văn hóa TW9 XI = Xây dựng CON NGƯỜI (nhân cách, lối sống + 7 đức tính).",
+    pair: "Khác Câu 70 (hỏi VAI TRÒ văn hóa đối với xã hội).",
     ans: "Chăm lo {{xây dựng con người có nhân cách, lối sống tốt đẹp}}, với các đặc tính cơ bản: {{yêu nước, nhân ái, nghĩa tình, trung thực, đoàn kết, cần cù, sáng tạo}}." },
   { id: 70, grp: "g3", q: "Câu 70. Văn hóa có vai trò gì đối với sự phát triển xã hội?",
+    logic: "3 chữ vàng về vai trò: Nền tảng tinh thần – Mục tiêu – Động lực phát triển bền vững.",
+    pair: "Khác Câu 69 (hỏi TRỌNG TÂM xây dựng văn hóa là Con người).",
     ans: "Văn hóa là {{nền tảng tinh thần}} của xã hội, là {{mục tiêu}}, là {{động lực phát triển bền vững}} của xã hội." },
   { id: 71, grp: "g3", q: "Câu 71. Cương lĩnh năm 2011 do Đại hội lần thứ XI của Đảng thông qua, có bổ sung mới đặc trưng nào về xã hội xã hội chủ nghĩa mà nhân dân ta xây dựng?",
+    logic: "2 điểm mới năm 2011: (1) 10 chữ vàng ('dân chủ' đứng trước 'công bằng') + (2) Nhà nước pháp quyền XHCN do Đảng lãnh đạo.",
     ans: "- “{{Dân giàu, nước mạnh, dân chủ, công bằng, văn minh}}”.\n- “{{Có Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân do Đảng Cộng sản lãnh đạo}}”." },
   { id: 72, grp: "g3", q: "Câu 72. Đại hội XII của Đảng xác định trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta hiện nay có những thành phần kinh tế nào đang hình thành và phát triển?",
+    logic: "4 thành phần kinh tế (từ Công đến Tư, trong nước đến ngoài nước): Nhà nước – Tập thể – Tư nhân – FDI.",
     ans: "- {{Kinh tế nhà nước}}\n- {{Kinh tế tập thể}}\n- {{Kinh tế tư nhân}}\n- {{Kinh tế có vốn đầu tư nước ngoài}}" },
   { id: 73, grp: "g3", q: "Câu 73. Theo quan điểm Đại hội XII của Đảng, để tiếp tục đẩy mạnh thực hiện mô hình công nghiệp hóa, hiện đại hóa trong điều kiện phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập quốc tế gắn với phát triển kinh tế tri thức, cần lấy những yếu tố nào làm động lực chủ yếu?",
+    logic: "3 động lực CNH-HĐH gắn KT tri thức: KH-CN + Tri thức + Nhân lực chất lượng cao.",
+    pair: "Khác Câu 67 (5 yếu tố tăng trưởng chung).",
     ans: "{{Khoa học, công nghệ}}, {{tri thức}} và {{nguồn nhân lực chất lượng cao}}." },
   { id: 74, grp: "g3", q: "Câu 74. Mối quan hệ giữa hội nhập kinh tế và các lĩnh vực khác được Đại hội XII xác định như thế nào?",
+    logic: "Kinh tế làm trung tâm ➔ Mọi lĩnh vực khác xoay quanh tạo thuận lợi cho Kinh tế.",
     ans: "{{Hội nhập kinh tế là trọng tâm}}, các lĩnh vực khác phải {{tạo thuận lợi cho hội nhập kinh tế}}." },
   { id: 75, grp: "g3", q: "Câu 75. Đảng Cộng sản Việt Nam từ năm 1930 đến nay đã lãnh đạo giai cấp công nhân, nhân dân lao động và toàn thể dân tộc Việt Nam giành được những thắng lợi vĩ đại, đó là những thắng lợi nào?",
+    logic: "3 thắng lợi lịch sử theo trục thời gian: 1945 (CMT8) ➔ Kháng chiến giữ nước ➔ Đổi mới lên CNXH.",
     ans: "- Thắng lợi của {{Cách mạng Tháng Tám năm 1945}}, thành lập nước Việt Nam Dân chủ Cộng hòa.\n- Thắng lợi của {{các cuộc kháng chiến oanh liệt}} để giải phóng dân tộc, bảo vệ Tổ quốc.\n- Thắng lợi của {{sự nghiệp đổi mới}} và từng bước đưa đất nước quá độ lên chủ nghĩa xã hội." }
 ];
 
@@ -1590,6 +1942,8 @@ const essayList = [
     id: 76,
     name: "CM Tháng Tám 1945 & Sinh viên",
     fullQ: "Câu 76. Trình bày ý nghĩa lịch sử Cách mạng Tháng Tám năm 1945. Liên hệ trách nhiệm sinh viên trong việc góp phần xây dựng và bảo vệ Tổ quốc hiện nay.",
+    logic: "Ý nghĩa đi từ Gần đến Xa: Phá bỏ xiềng xích cũ (1) ➔ Nhân dân làm chủ (2) ➔ Đảng cầm quyền, mở kỷ nguyên mới (3) ➔ Lan tỏa ra thế giới (4).",
+    frameTip: "Vế 2 dùng khung Sinh viên quen thuộc: Bản lĩnh chính trị ➔ Học tập & KH-CN ➔ Đạo đức & Khởi nghiệp ➔ Nghĩa vụ bảo vệ Tổ quốc.",
     sections: [
       {
         title: "1. Ý nghĩa lịch sử của Cách mạng Tháng Tám năm 1945",
@@ -1597,19 +1951,23 @@ const essayList = [
         items: [
           {
             head: "Đập tan ách thống trị thực dân, phong kiến",
-            detail: "Đập tan {{xiềng xích nô lệ của chủ nghĩa đế quốc}} gần một thế kỷ; chấm dứt {{chế độ quân chủ chuyên chế}} ngót nghìn năm; lập nên nước {{Việt Nam Dân chủ Cộng hòa}}."
+            detail: "Đập tan {{xiềng xích nô lệ của chủ nghĩa đế quốc}} gần một thế kỷ; chấm dứt {{chế độ quân chủ chuyên chế}} ngót nghìn năm; lập nên nước {{Việt Nam Dân chủ Cộng hòa}}.",
+            keys: ["dap tan", "xieng xich", "ach thong tri", "de quoc", "quan chu chuyen che", "phong kien", "viet nam dan chu cong hoa"]
           },
           {
             head: "Đưa nhân dân lên địa vị làm chủ",
-            detail: "Nhân dân Việt Nam từ thân phận nô lệ trở thành {{người làm chủ đất nước}}; dân tộc Việt Nam trở thành một {{quốc gia độc lập, có chủ quyền}}."
+            detail: "Nhân dân Việt Nam từ thân phận nô lệ trở thành {{người làm chủ đất nước}}; dân tộc Việt Nam trở thành một {{quốc gia độc lập, có chủ quyền}}.",
+            keys: ["lam chu", "dia vi lam chu", "than phan no le", "doc lap co chu quyen", "quoc gia doc lap"]
           },
           {
             head: "Đưa Đảng trở thành đảng cầm quyền và mở ra kỷ nguyên mới",
-            detail: "Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành {{đảng cầm quyền}}; mở ra {{kỷ nguyên độc lập, tự do}} và hướng tới {{chủ nghĩa xã hội}}."
+            detail: "Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành {{đảng cầm quyền}}; mở ra {{kỷ nguyên độc lập, tự do}} và hướng tới {{chủ nghĩa xã hội}}.",
+            keys: ["dang cam quyen", "cam quyen", "ky nguyen moi", "ky nguyen doc lap", "hoat dong bi mat", "chu nghia xa hoi"]
           },
           {
             head: "Ý nghĩa quốc tế và lý luận",
-            detail: "Mở đầu thời kỳ {{suy sụp, tan rã của chủ nghĩa thực dân cũ}}; cổ vũ mạnh mẽ {{phong trào giải phóng dân tộc}} trên thế giới; làm phong phú lý luận {{chủ nghĩa Mác – Lênin}}."
+            detail: "Mở đầu thời kỳ {{suy sụp, tan rã của chủ nghĩa thực dân cũ}}; cổ vũ mạnh mẽ {{phong trào giải phóng dân tộc}} trên thế giới; làm phong phú lý luận {{chủ nghĩa Mác – Lênin}}.",
+            keys: ["quoc te", "ly luan", "thuc dan cu", "suy sup", "phong trao giai phong dan toc", "mac lenin", "co vu"]
           }
         ]
       },
@@ -1619,19 +1977,23 @@ const essayList = [
         items: [
           {
             head: "Rèn luyện bản lĩnh chính trị, tư tưởng",
-            detail: "Kiên định mục tiêu {{độc lập dân tộc và chủ nghĩa xã hội}}; tin tưởng sự lãnh đạo của Đảng; đấu tranh phản bác các {{quan điểm sai trái, thù địch}}."
+            detail: "Kiên định mục tiêu {{độc lập dân tộc và chủ nghĩa xã hội}}; tin tưởng sự lãnh đạo của Đảng; đấu tranh phản bác các {{quan điểm sai trái, thù địch}}.",
+            keys: ["ban linh chinh tri", "kien dinh", "tin tuong su lanh dao", "quan diem sai trai", "thu dich", "phan bac"]
           },
           {
             head: "Tích cực học tập, nghiên cứu khoa học",
-            detail: "Nâng cao trình độ {{chuyên môn, ngoại ngữ, kỹ năng số}}; làm chủ {{khoa học – công nghệ}} để góp phần phát triển kinh tế – xã hội."
+            detail: "Nâng cao trình độ {{chuyên môn, ngoại ngữ, kỹ năng số}}; làm chủ {{khoa học – công nghệ}} để góp phần phát triển kinh tế – xã hội.",
+            keys: ["hoc tap", "nghien cuu khoa hoc", "chuyen mon", "ngoai ngu", "ky nang so", "khoa hoc cong nghe"]
           },
           {
             head: "Tu dưỡng đạo đức, lối sống và trách nhiệm xã hội",
-            detail: "Sống có lý tưởng, giữ gìn {{bản sắc văn hóa dân tộc}}; tích cực tham gia các hoạt động tình nguyện, {{khởi nghiệp và đổi mới sáng tạo}}."
+            detail: "Sống có lý tưởng, giữ gìn {{bản sắc văn hóa dân tộc}}; tích cực tham gia các hoạt động tình nguyện, {{khởi nghiệp và đổi mới sáng tạo}}.",
+            keys: ["dao duc", "loi song", "ban sac van hoa", "tinh nguyen", "khoi nghiep", "doi moi sang tao"]
           },
           {
             head: "Thực hiện nghĩa vụ bảo vệ Tổ quốc",
-            detail: "Chấp hành nghiêm {{Hiến pháp, pháp luật}} và {{Luật Nghĩa vụ quân sự}}; tham gia giữ gìn an ninh trật tự, bảo vệ {{chủ quyền biên giới, biển đảo}}."
+            detail: "Chấp hành nghiêm {{Hiến pháp, pháp luật}} và {{Luật Nghĩa vụ quân sự}}; tham gia giữ gìn an ninh trật tự, bảo vệ {{chủ quyền biên giới, biển đảo}}.",
+            keys: ["hien phap", "phap luat", "nghia vu quan su", "an ninh trat tu", "bien gioi", "bien dao", "bao ve to quoc"]
           }
         ]
       }
@@ -1641,6 +2003,8 @@ const essayList = [
     id: 77,
     name: "Vai trò Đảng KC Chống Mỹ & SV",
     fullQ: "Câu 77. Phân tích vai trò lãnh đạo của Đảng trong cuộc kháng chiến chống Mỹ, cứu nước (1954–1975). Liên hệ trách nhiệm của sinh viên hiện nay.",
+    logic: "Muốn thắng Mỹ phải hội đủ 4 trụ: Đường lối đúng (2 miền) ➔ Đại đoàn kết (Bắc–Nam) ➔ Đấu tranh 3 mặt ➔ Ủng hộ quốc tế ➔ Tạo nên Đại thắng Xuân 1975.",
+    frameTip: "Vế 2 theo biểu điểm chuẩn chia đúng 3 tầng (0.5đ/tầng): Nhận thức tư tưởng ➔ Học tập & rèn luyện ➔ Hành động thực tiễn.",
     sections: [
       {
         title: "1. Vai trò lãnh đạo của Đảng trong cuộc kháng chiến chống Mỹ, cứu nước (2.000 Points — Chuẩn đáp án chấm thi)",
@@ -1648,23 +2012,28 @@ const essayList = [
         items: [
           {
             head: "Đề ra đường lối cách mạng đúng đắn (0.500đ)",
-            detail: "Xác định {{hai nhiệm vụ chiến lược}}: {{Cách mạng XHCN ở miền Bắc}} và {{Cách mạng DTDCND ở miền Nam}}; mục tiêu chung là {{giải phóng miền Nam, thống nhất đất nước}}."
+            detail: "Xác định {{hai nhiệm vụ chiến lược}}: {{Cách mạng XHCN ở miền Bắc}} và {{Cách mạng DTDCND ở miền Nam}}; mục tiêu chung là {{giải phóng miền Nam, thống nhất đất nước}}.",
+            keys: ["duong loi", "hai nhiem vu chien luoc", "mien bac", "mien nam", "giai phong mien nam", "thong nhat dat nuoc"]
           },
           {
             head: "Lãnh đạo xây dựng, phát huy sức mạnh đại đoàn kết toàn dân tộc (0.500đ)",
-            detail: "Tập hợp {{mọi lực lượng yêu nước}}; kết hợp sức mạnh của {{hậu phương miền Bắc}} và {{tiền tuyến miền Nam}}."
+            detail: "Tập hợp {{mọi lực lượng yêu nước}}; kết hợp sức mạnh của {{hậu phương miền Bắc}} và {{tiền tuyến miền Nam}}.",
+            keys: ["dai doan ket", "luc luong yeu nuoc", "hau phuong", "tien tuyen"]
           },
           {
             head: "Lãnh đạo kết hợp các hình thức đấu tranh (0.250đ)",
-            detail: "Kết hợp đấu tranh {{chính trị, quân sự và ngoại giao}}; đánh bại {{các chiến lược chiến tranh của Mỹ}}."
+            detail: "Kết hợp đấu tranh {{chính trị, quân sự và ngoại giao}}; đánh bại {{các chiến lược chiến tranh của Mỹ}}.",
+            keys: ["hinh thuc dau tranh", "chinh tri", "quan su", "ngoai giao", "chien luoc chien tranh"]
           },
           {
             head: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại (0.250đ)",
-            detail: "Tranh thủ sự ủng hộ của {{các nước xã hội chủ nghĩa}} và {{lực lượng tiến bộ trên thế giới}}."
+            detail: "Tranh thủ sự ủng hộ của {{các nước xã hội chủ nghĩa}} và {{lực lượng tiến bộ trên thế giới}}.",
+            keys: ["suc manh dan toc", "suc manh thoi dai", "thoi dai", "nuoc xa hoi chu nghia", "tien bo tren the gioi", "ung ho quoc te"]
           },
           {
             head: "Ý nghĩa và vai trò quyết định của sự lãnh đạo của Đảng (0.500đ)",
-            detail: "Sự lãnh đạo của Đảng là {{nhân tố hàng đầu quyết định thắng lợi}}; đỉnh cao là {{Đại thắng mùa Xuân 1975}}, giải phóng hoàn toàn miền Nam, thống nhất đất nước."
+            detail: "Sự lãnh đạo của Đảng là {{nhân tố hàng đầu quyết định thắng lợi}}; đỉnh cao là {{Đại thắng mùa Xuân 1975}}, giải phóng hoàn toàn miền Nam, thống nhất đất nước.",
+            keys: ["nhan to hang dau", "quyet dinh thang loi", "dai thang mua xuan", "xuan 1975", "1975"]
           }
         ]
       },
@@ -1674,15 +2043,18 @@ const essayList = [
         items: [
           {
             head: "Nhận thức về tư tưởng (0.500đ)",
-            detail: "Bồi dưỡng {{lòng yêu nước, tự hào dân tộc}}; tìm hiểu {{lịch sử dân tộc, lịch sử Đảng}} và truyền thống cách mạng."
+            detail: "Bồi dưỡng {{lòng yêu nước, tự hào dân tộc}}; tìm hiểu {{lịch sử dân tộc, lịch sử Đảng}} và truyền thống cách mạng.",
+            keys: ["nhan thuc", "tu tuong", "yeu nuoc", "tu hao dan toc", "lich su dang", "truyen thong cach mang"]
           },
           {
             head: "Học tập và rèn luyện (0.500đ)",
-            detail: "Nâng cao trình độ {{chuyên môn, ngoại ngữ, tin học}}; rèn luyện {{đạo đức, lối sống và kỹ năng nghề nghiệp}}."
+            detail: "Nâng cao trình độ {{chuyên môn, ngoại ngữ, tin học}}; rèn luyện {{đạo đức, lối sống và kỹ năng nghề nghiệp}}.",
+            keys: ["hoc tap", "ren luyen", "chuyen mon", "ngoai ngu", "tin hoc", "dao duc", "ky nang nghe nghiep"]
           },
           {
             head: "Hành động thực tiễn (0.500đ)",
-            detail: "{{Chấp hành pháp luật}}; tham gia {{hoạt động xã hội, tình nguyện}}; đấu tranh chống {{thông tin sai trái, xuyên tạc lịch sử}}; góp phần {{xây dựng và bảo vệ Tổ quốc}} thời kỳ hội nhập quốc tế."
+            detail: "{{Chấp hành pháp luật}}; tham gia {{hoạt động xã hội, tình nguyện}}; đấu tranh chống {{thông tin sai trái, xuyên tạc lịch sử}}; góp phần {{xây dựng và bảo vệ Tổ quốc}} thời kỳ hội nhập quốc tế.",
+            keys: ["hanh dong thuc tien", "chap hanh phap luat", "tinh nguyen", "hoat dong xa hoi", "thong tin sai trai", "xuyen tac", "xay dung va bao ve"]
           }
         ]
       }
@@ -1692,6 +2064,8 @@ const essayList = [
     id: 78,
     name: "CNH Đại hội VIII & Sinh viên",
     fullQ: "Câu 78. Trình bày quan điểm của Đảng về công nghiệp hóa trong thời kì đổi mới được nêu ra tại Đại hội VIII (7/1996) của Đảng. Sinh viên có thể làm gì để đóng góp vào quá trình công nghiệp hóa, hiện đại hóa đất nước theo định hướng của Đảng?",
+    logic: "6 quan điểm CNH theo logic nguồn lực: Trong & Ngoài (1) ➔ Toàn dân & KT Nhà nước chủ đạo (2) ➔ Con người là gốc (3) ➔ KH-CN là động lực (4) ➔ Hiệu quả làm chuẩn (5) ➔ Gắn QP-AN (6).",
+    frameTip: "Vế 2 lắp từ khóa CNH–HĐH vào khung Sinh viên: Kỹ năng số & nhân lực chất lượng cao ➔ Tác phong công nghiệp ➔ NCKH & khởi nghiệp ➔ Văn hóa & môi trường xanh.",
     sections: [
       {
         title: "1. Quan điểm của Đảng về công nghiệp hóa trong thời kỳ đổi mới tại Đại hội VIII (7/1996)",
@@ -1699,27 +2073,33 @@ const essayList = [
         items: [
           {
             head: "Một là, giữ vững độc lập, tự chủ đi đôi với mở rộng hợp tác quốc tế",
-            detail: "{{Đa phương hóa, đa dạng hóa}} quan hệ đối ngoại; dựa vào {{nguồn lực trong nước là chính}} đi đôi với tranh thủ tối đa {{nguồn lực bên ngoài}}."
+            detail: "{{Đa phương hóa, đa dạng hóa}} quan hệ đối ngoại; dựa vào {{nguồn lực trong nước là chính}} đi đôi với tranh thủ tối đa {{nguồn lực bên ngoài}}.",
+            keys: ["doc lap tu chu", "hop tac quoc te", "da phuong hoa", "da dang hoa", "nguon luc trong nuoc", "nguon luc ben ngoai"]
           },
           {
             head: "Hai là, công nghiệp hóa, hiện đại hóa là sự nghiệp của toàn dân",
-            detail: "Huy động sức mạnh của {{mọi thành phần kinh tế}}, trong đó {{kinh tế nhà nước giữ vai trò chủ đạo}}."
+            detail: "Huy động sức mạnh của {{mọi thành phần kinh tế}}, trong đó {{kinh tế nhà nước giữ vai trò chủ đạo}}.",
+            keys: ["su nghiep cua toan dan", "toan dan", "moi thanh phan kinh te", "kinh te nha nuoc", "vai tro chu dao"]
           },
           {
             head: "Ba là, lấy phát huy nguồn lực con người là yếu tố cơ bản",
-            detail: "Bảo đảm cho sự {{phát triển nhanh và bền vững}}; gắn tăng trưởng kinh tế với {{tiến bộ, công bằng xã hội}} và bảo vệ môi trường."
+            detail: "Bảo đảm cho sự {{phát triển nhanh và bền vững}}; gắn tăng trưởng kinh tế với {{tiến bộ, công bằng xã hội}} và bảo vệ môi trường.",
+            keys: ["nguon luc con nguoi", "yeu to co ban", "nhanh va ben vung", "cong bang xa hoi", "moi truong"]
           },
           {
             head: "Bốn là, khoa học và công nghệ là động lực",
-            detail: "Kết hợp {{công nghệ truyền thống}} với {{công nghệ hiện đại}}; tranh thủ {{đi nhanh vào hiện đại}} ở những khâu quyết định."
+            detail: "Kết hợp {{công nghệ truyền thống}} với {{công nghệ hiện đại}}; tranh thủ {{đi nhanh vào hiện đại}} ở những khâu quyết định.",
+            keys: ["khoa hoc va cong nghe", "dong luc", "cong nghe truyen thong", "cong nghe hien dai", "di nhanh vao hien dai"]
           },
           {
             head: "Năm là, lấy hiệu quả kinh tế – xã hội làm tiêu chuẩn cơ bản",
-            detail: "Làm căn cứ để xác định {{phương án phát triển}}, lựa chọn {{dự án đầu tư}} và công nghệ."
+            detail: "Làm căn cứ để xác định {{phương án phát triển}}, lựa chọn {{dự án đầu tư}} và công nghệ.",
+            keys: ["hieu qua kinh te", "tieu chuan co ban", "phuong an phat trien", "du an dau tu"]
           },
           {
             head: "Sáu là, kết hợp kinh tế với quốc phòng và an ninh",
-            detail: "Bảo đảm gắn kết chặt chẽ giữa {{phát triển kinh tế}} với củng cố {{quốc phòng – an ninh}}."
+            detail: "Bảo đảm gắn kết chặt chẽ giữa {{phát triển kinh tế}} với củng cố {{quốc phòng – an ninh}}.",
+            keys: ["ket hop kinh te", "quoc phong va an ninh", "quoc phong an ninh"]
           }
         ]
       },
@@ -1729,19 +2109,23 @@ const essayList = [
         items: [
           {
             head: "Học tập, nâng cao trình độ chuyên môn và kỹ năng số",
-            detail: "Tích cực trau dồi kiến thức, {{ngoại ngữ, công nghệ thông tin}}; phấn đấu trở thành {{nguồn nhân lực chất lượng cao}}."
+            detail: "Tích cực trau dồi kiến thức, {{ngoại ngữ, công nghệ thông tin}}; phấn đấu trở thành {{nguồn nhân lực chất lượng cao}}.",
+            keys: ["chuyen mon", "ky nang so", "ngoai ngu", "cong nghe thong tin", "nhan luc chat luong cao"]
           },
           {
             head: "Rèn luyện tác phong công nghiệp và kỷ luật lao động",
-            detail: "Xây dựng ý thức {{làm việc chuyên nghiệp, kỷ luật}}, năng động và thích ứng nhanh với {{chuyển đổi số}}."
+            detail: "Xây dựng ý thức {{làm việc chuyên nghiệp, kỷ luật}}, năng động và thích ứng nhanh với {{chuyển đổi số}}.",
+            keys: ["tac phong cong nghiep", "ky luat lao dong", "chuyen nghiep", "chuyen doi so"]
           },
           {
             head: "Đẩy mạnh nghiên cứu khoa học và đổi mới sáng tạo",
-            detail: "Chủ động tiếp cận, ứng dụng {{khoa học – công nghệ hiện đại}} vào thực tiễn và tích cực {{khởi nghiệp sáng tạo}}."
+            detail: "Chủ động tiếp cận, ứng dụng {{khoa học – công nghệ hiện đại}} vào thực tiễn và tích cực {{khởi nghiệp sáng tạo}}.",
+            keys: ["nghien cuu khoa hoc", "doi moi sang tao", "khoi nghiep", "ung dung"]
           },
           {
             head: "Giữ gìn bản sắc văn hóa và bảo vệ môi trường",
-            detail: "Tu dưỡng đạo đức, giữ gìn {{bản sắc văn hóa dân tộc}} khi hội nhập; gắn phát triển với {{bảo vệ môi trường bền vững}}."
+            detail: "Tu dưỡng đạo đức, giữ gìn {{bản sắc văn hóa dân tộc}} khi hội nhập; gắn phát triển với {{bảo vệ môi trường bền vững}}.",
+            keys: ["ban sac van hoa", "bao ve moi truong", "moi truong ben vung", "dao duc"]
           }
         ]
       }
@@ -1751,6 +2135,8 @@ const essayList = [
     id: 79,
     name: "Hội nhập quốc tế & Sinh viên",
     fullQ: "Câu 79. Trong bối cảnh quốc tế hiện nay Đảng ta cần phải làm gì để tăng cường hội nhập quốc tế, góp phần xây dựng và phát triển đất nước. Liên hệ trách nhiệm sinh viên.",
+    logic: "Hội nhập như đi ra biển lớn: Vững la bàn (Đối ngoại độc lập) ➔ Mũi nhọn (Kinh tế) ➔ Nội lực (3 đột phá) ➔ Vừa bắt tay vừa giữ mình (Hợp tác & Đấu tranh) ➔ Giữ chủ quyền & bản sắc.",
+    frameTip: "Vế 2 rút gọn 3 cụm từ khóa: Ngoại ngữ & Kỹ năng số ➔ Hòa nhập không hòa tan ➔ Bản lĩnh chính trị & Luật pháp quốc tế.",
     sections: [
       {
         title: "1. Những chủ trương, giải pháp của Đảng để tăng cường hội nhập quốc tế hiện nay",
@@ -1758,23 +2144,28 @@ const essayList = [
         items: [
           {
             head: "Thực hiện nhất quán đường lối đối ngoại độc lập, tự chủ",
-            detail: "Kiên trì đối ngoại {{hòa bình, hợp tác và phát triển}}; đa phương hóa, đa dạng hóa; bảo đảm {{lợi ích tối cao của quốc gia – dân tộc}} trên cơ sở luật pháp quốc tế."
+            detail: "Kiên trì đối ngoại {{hòa bình, hợp tác và phát triển}}; đa phương hóa, đa dạng hóa; bảo đảm {{lợi ích tối cao của quốc gia – dân tộc}} trên cơ sở luật pháp quốc tế.",
+            keys: ["doc lap tu chu", "hoa binh", "da phuong hoa", "da dang hoa", "loi ich toi cao", "luat phap quoc te"]
           },
           {
             head: "Chủ động, tích cực hội nhập quốc tế toàn diện, sâu rộng",
-            detail: "Lấy {{hội nhập kinh tế là trọng tâm}}; hội nhập trong các lĩnh vực khác phải {{tạo thuận lợi cho hội nhập kinh tế}}."
+            detail: "Lấy {{hội nhập kinh tế là trọng tâm}}; hội nhập trong các lĩnh vực khác phải {{tạo thuận lợi cho hội nhập kinh tế}}.",
+            keys: ["toan dien sau rong", "hoi nhap kinh te la trong tam", "kinh te la trong tam", "tao thuan loi"]
           },
           {
             head: "Phát huy nội lực và hoàn thiện thể chế phát triển",
-            detail: "Xây dựng {{nền kinh tế độc lập, tự chủ}} gắn với hội nhập quốc tế; đẩy mạnh {{ba đột phá chiến lược}} về thể chế, nhân lực và kết cấu hạ tầng."
+            detail: "Xây dựng {{nền kinh tế độc lập, tự chủ}} gắn với hội nhập quốc tế; đẩy mạnh {{ba đột phá chiến lược}} về thể chế, nhân lực và kết cấu hạ tầng.",
+            keys: ["phat huy noi luc", "hoan thien the che", "kinh te doc lap", "ba dot pha"]
           },
           {
             head: "Nắm vững hai mặt hợp tác và đấu tranh trong quan hệ quốc tế",
-            detail: "Phối hợp chặt chẽ giữa {{đối ngoại Đảng, ngoại giao Nhà nước và đối ngoại nhân dân}}; xử lý linh hoạt các mối quan hệ quốc tế."
+            detail: "Phối hợp chặt chẽ giữa {{đối ngoại Đảng, ngoại giao Nhà nước và đối ngoại nhân dân}}; xử lý linh hoạt các mối quan hệ quốc tế.",
+            keys: ["hop tac va dau tranh", "doi ngoai dang", "ngoai giao nha nuoc", "doi ngoai nhan dan"]
           },
           {
             head: "Giữ vững quốc phòng, an ninh và bản sắc văn hóa dân tộc",
-            detail: "Bảo vệ vững chắc {{độc lập, chủ quyền}} và ổn định chính trị; tiếp thu tinh hoa nhân loại theo phương châm {{“hội nhập nhưng không hòa tan”}}."
+            detail: "Bảo vệ vững chắc {{độc lập, chủ quyền}} và ổn định chính trị; tiếp thu tinh hoa nhân loại theo phương châm {{“hội nhập nhưng không hòa tan”}}.",
+            keys: ["quoc phong an ninh", "ban sac van hoa", "chu quyen", "khong hoa tan", "hoa nhap"]
           }
         ]
       },
@@ -1784,15 +2175,18 @@ const essayList = [
         items: [
           {
             head: "Trang bị tri thức và kỹ năng hội nhập quốc tế",
-            detail: "Chủ động nâng cao trình độ {{chuyên môn, ngoại ngữ, công nghệ số}} và kỹ năng làm việc trong {{môi trường quốc tế}}."
+            detail: "Chủ động nâng cao trình độ {{chuyên môn, ngoại ngữ, công nghệ số}} và kỹ năng làm việc trong {{môi trường quốc tế}}.",
+            keys: ["tri thuc", "ky nang hoi nhap", "ngoai ngu", "cong nghe so", "moi truong quoc te", "chuyen mon"]
           },
           {
             head: "Giữ gìn và quảng bá bản sắc văn hóa dân tộc",
-            detail: "Tiếp thu có chọn lọc tinh hoa nhân loại, {{“hòa nhập nhưng không hòa tan”}}; tích cực quảng bá {{hình ảnh đất nước, con người Việt Nam}}."
+            detail: "Tiếp thu có chọn lọc tinh hoa nhân loại, {{“hòa nhập nhưng không hòa tan”}}; tích cực quảng bá {{hình ảnh đất nước, con người Việt Nam}}.",
+            keys: ["ban sac van hoa", "khong hoa tan", "quang ba", "hinh anh dat nuoc", "tinh hoa nhan loai"]
           },
           {
             head: "Giữ vững bản lĩnh chính trị và ý thức pháp luật",
-            detail: "Tin tưởng đường lối đối ngoại của Đảng; tuân thủ {{pháp luật Việt Nam và quốc tế}}; cảnh giác, phản bác các {{quan điểm sai trái, thù địch}}."
+            detail: "Tin tưởng đường lối đối ngoại của Đảng; tuân thủ {{pháp luật Việt Nam và quốc tế}}; cảnh giác, phản bác các {{quan điểm sai trái, thù địch}}.",
+            keys: ["ban linh chinh tri", "phap luat viet nam", "phap luat quoc te", "sai trai", "thu dich", "canh giac"]
           }
         ]
       }
@@ -1802,6 +2196,8 @@ const essayList = [
     id: 80,
     name: "Đổi mới Đại hội VI (1986)",
     fullQ: "Câu 80. Phân tích những nội dung cơ bản của đường lối đổi mới toàn diện đất nước được Đảng Cộng sản Việt Nam đề ra tại Đại hội VI (1986). Nêu những bài học kinh nghiệm của Đảng đối với công cuộc phát triển đất nước hiện nay.",
+    logic: "Vì cơ chế bao cấp gây khủng hoảng, ĐH VI sửa 5 khâu từ gốc đến ngọn: Đổi mới Tư duy (0.5đ) ➔ Mở Kinh tế xóa bao cấp (0.5đ) ➔ Mở cửa Đối ngoại (0.25đ) ➔ Sửa Nhà nước (0.25đ) ➔ Đổi mới Đảng (0.5đ).",
+    frameTip: "3 ý chiếm 1.5/2.0đ ở Vế 1 là Tư duy – Kinh tế – Đảng; Vế 2 ưu tiên học kỹ ý 1 (Kiên định ĐLDT & CNXH = 0.5đ).",
     sections: [
       {
         title: "1. Nội dung đường lối đổi mới toàn diện (2.000 Points — Chuẩn đáp án chấm thi)",
@@ -1809,23 +2205,28 @@ const essayList = [
         items: [
           {
             head: "Đổi mới tư duy lý luận (0.500đ)",
-            detail: "Nhận thức rõ hơn về {{chủ nghĩa xã hội}} và {{thời kỳ quá độ lên CNXH}}; xác định {{đặc trưng và quy luật khách quan}} của thời kỳ quá độ."
+            detail: "Nhận thức rõ hơn về {{chủ nghĩa xã hội}} và {{thời kỳ quá độ lên CNXH}}; xác định {{đặc trưng và quy luật khách quan}} của thời kỳ quá độ.",
+            keys: ["tu duy ly luan", "tu duy", "thoi ky qua do", "dac trung", "quy luat khach quan"]
           },
           {
             head: "Đổi mới quan điểm, chính sách kinh tế (0.500đ)",
-            detail: "Thừa nhận {{nền kinh tế nhiều thành phần}}; đổi mới cơ cấu kinh tế, tập trung {{ba chương trình kinh tế lớn}} (lương thực – thực phẩm, hàng tiêu dùng, hàng xuất khẩu); từng bước xóa bỏ {{cơ chế tập trung quan liêu, bao cấp}}."
+            detail: "Thừa nhận {{nền kinh tế nhiều thành phần}}; đổi mới cơ cấu kinh tế, tập trung {{ba chương trình kinh tế lớn}} (lương thực – thực phẩm, hàng tiêu dùng, hàng xuất khẩu); từng bước xóa bỏ {{cơ chế tập trung quan liêu, bao cấp}}.",
+            keys: ["chinh sach kinh te", "kinh te nhieu thanh phan", "ba chuong trinh", "xoa bo bao cap", "bao cap", "luong thuc thuc pham"]
           },
           {
             head: "Đổi mới chính sách đối ngoại và kinh tế đối ngoại (0.250đ)",
-            detail: "Mở rộng {{quan hệ kinh tế đối ngoại}}, khuyến khích {{đầu tư nước ngoài}}; tạo thuận lợi cho {{người nước ngoài, người Việt Nam ở nước ngoài}} hợp tác, kinh doanh tại Việt Nam."
+            detail: "Mở rộng {{quan hệ kinh tế đối ngoại}}, khuyến khích {{đầu tư nước ngoài}}; tạo thuận lợi cho {{người nước ngoài, người Việt Nam ở nước ngoài}} hợp tác, kinh doanh tại Việt Nam.",
+            keys: ["doi ngoai", "kinh te doi ngoai", "dau tu nuoc ngoai", "nguoi nuoc ngoai", "viet nam o nuoc ngoai"]
           },
           {
             head: "Đổi mới vai trò quản lý, điều hành của Nhà nước (0.250đ)",
-            detail: "{{Kiện toàn bộ máy nhà nước}}; phân biệt {{quản lý nhà nước về kinh tế}} với {{sản xuất, kinh doanh}}; kết hợp {{quản lý theo ngành}} với {{địa phương và vùng lãnh thổ}}."
+            detail: "{{Kiện toàn bộ máy nhà nước}}; phân biệt {{quản lý nhà nước về kinh tế}} với {{sản xuất, kinh doanh}}; kết hợp {{quản lý theo ngành}} với {{địa phương và vùng lãnh thổ}}.",
+            keys: ["quan ly dieu hanh", "bo may nha nuoc", "san xuat kinh doanh", "theo nganh", "vung lanh tho", "dia phuong"]
           },
           {
             head: "Đổi mới nội dung và phương thức lãnh đạo của Đảng (0.500đ)",
-            detail: "Nâng cao {{năng lực lãnh đạo, sức chiến đấu}} và {{tổ chức thực tiễn}} của Đảng; tăng cường {{đoàn kết, thống nhất}}, đấu tranh chống tiêu cực."
+            detail: "Nâng cao {{năng lực lãnh đạo, sức chiến đấu}} và {{tổ chức thực tiễn}} của Đảng; tăng cường {{đoàn kết, thống nhất}}, đấu tranh chống tiêu cực.",
+            keys: ["phuong thuc lanh dao", "nang luc lanh dao", "suc chien dau", "to chuc thuc tien", "chong tieu cuc", "doan ket thong nhat"]
           }
         ]
       },
@@ -1835,23 +2236,28 @@ const essayList = [
         items: [
           {
             head: "Kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội (0.500đ)",
-            detail: "Đồng thời vận dụng sáng tạo {{chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh}}."
+            detail: "Đồng thời vận dụng sáng tạo {{chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh}}.",
+            keys: ["kien dinh", "doc lap dan toc", "chu nghia xa hoi", "mac lenin", "tu tuong ho chi minh"]
           },
           {
             head: "Xuất phát từ thực tiễn, tôn trọng và hành động theo quy luật khách quan (0.250đ)",
-            detail: "Thường xuyên {{đổi mới tư duy}} và {{phương thức lãnh đạo}}."
+            detail: "Thường xuyên {{đổi mới tư duy}} và {{phương thức lãnh đạo}}.",
+            keys: ["xuat phat tu thuc tien", "thuc tien", "quy luat khach quan", "doi moi tu duy"]
           },
           {
             head: "Lấy dân làm gốc (0.250đ)",
-            detail: "Phát huy {{quyền làm chủ}} và sức mạnh {{đại đoàn kết toàn dân tộc}}."
+            detail: "Phát huy {{quyền làm chủ}} và sức mạnh {{đại đoàn kết toàn dân tộc}}.",
+            keys: ["lay dan lam goc", "dan lam goc", "quyen lam chu", "dai doan ket"]
           },
           {
             head: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại (0.250đ)",
-            detail: "Chủ động, tích cực {{hội nhập quốc tế}}."
+            detail: "Chủ động, tích cực {{hội nhập quốc tế}}.",
+            keys: ["dan toc voi thoi dai", "suc manh thoi dai", "hoi nhap quoc te"]
           },
           {
             head: "Xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh (0.250đ)",
-            detail: "Giữ vững {{ổn định chính trị}} và {{phát huy dân chủ}}."
+            detail: "Giữ vững {{ổn định chính trị}} và {{phát huy dân chủ}}.",
+            keys: ["trong sach vung manh", "he thong chinh tri", "on dinh chinh tri", "phat huy dan chu"]
           }
         ]
       }
@@ -1861,6 +2267,8 @@ const essayList = [
     id: 81,
     name: "Thành tựu 1986-2021 & Liên hệ",
     fullQ: "Câu 81. Trình bày những thành tựu cơ bản trong công cuộc đổi mới đất nước (1986-2021). Theo anh (chị) để phát huy những thành tựu đó trong thực hiện Nghị quyết Đại hội XIII giai đoạn 2021 - 2026 Đảng ta cần phải làm gì?",
+    logic: "Sau 35 năm Đổi mới đạt thành tựu trên 5 lĩnh vực: Kinh tế thoát khủng hoảng (0.25đ) ➔ Chính trị & QP-AN ổn định (0.25đ) ➔ Văn hóa & Đời sống lên mức TB (0.5đ) ➔ Đảng/Nhà nước & Bảo vệ TQ (0.5đ) ➔ Đối ngoại & Vị thế (0.5đ).",
+    frameTip: "Câu 81 dễ sót vì đề hỏi ĐH XIII nhưng biểu điểm lại chấm Liên hệ SV (1.5đ): Pháp luật (0.5đ) + Đạo đức HCM cần-kiệm-liêm-chính (0.5đ) + Chuyên môn, KHCN & Nhận thức ĐLDT+CNXH (0.5đ).",
     sections: [
       {
         title: "1. Thành tựu cơ bản của công cuộc đổi mới (1986–2021) (2.000 Points — Chuẩn đáp án chấm thi)",
@@ -1868,23 +2276,28 @@ const essayList = [
         items: [
           {
             head: "Kinh tế thoát khủng hoảng, tăng trưởng khá (0.250đ)",
-            detail: "Ra khỏi {{khủng hoảng kinh tế – xã hội}} và tình trạng kém phát triển; {{nền kinh tế thị trường định hướng XHCN}} từng bước hình thành, phát triển."
+            detail: "Ra khỏi {{khủng hoảng kinh tế – xã hội}} và tình trạng kém phát triển; {{nền kinh tế thị trường định hướng XHCN}} từng bước hình thành, phát triển.",
+            keys: ["khung hoang", "kem phat trien", "tang truong kha", "kinh te thi truong"]
           },
           {
             head: "Chính trị – xã hội ổn định, mở rộng dân chủ và đại đoàn kết (0.250đ)",
-            detail: "Ổn định chính trị – xã hội, tăng cường {{quốc phòng, an ninh}}; phát huy, mở rộng {{dân chủ XHCN}}; củng cố {{đại đoàn kết toàn dân tộc}}."
+            detail: "Ổn định chính trị – xã hội, tăng cường {{quốc phòng, an ninh}}; phát huy, mở rộng {{dân chủ XHCN}}; củng cố {{đại đoàn kết toàn dân tộc}}.",
+            keys: ["chinh tri xa hoi on dinh", "quoc phong an ninh", "dan chu", "dai doan ket"]
           },
           {
             head: "Văn hóa – xã hội phát triển, đời sống nhân dân nâng lên (0.500đ)",
-            detail: "Đạt thành tựu quan trọng; {{đời sống vật chất và tinh thần}} được nâng lên, một số mặt đạt trình độ {{các nước phát triển trung bình}}."
+            detail: "Đạt thành tựu quan trọng; {{đời sống vật chất và tinh thần}} được nâng lên, một số mặt đạt trình độ {{các nước phát triển trung bình}}.",
+            keys: ["van hoa xa hoi", "doi song vat chat", "tinh than", "phat trien trung binh"]
           },
           {
             head: "Đẩy mạnh xây dựng Đảng, hệ thống chính trị và bảo vệ Tổ quốc (0.500đ)",
-            detail: "Đẩy mạnh xây dựng Đảng, {{Nhà nước pháp quyền}} và hệ thống chính trị; nâng cao sức mạnh mọi mặt; kiên quyết, kiên trì bảo vệ {{độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ}} và chế độ XHCN."
+            detail: "Đẩy mạnh xây dựng Đảng, {{Nhà nước pháp quyền}} và hệ thống chính trị; nâng cao sức mạnh mọi mặt; kiên quyết, kiên trì bảo vệ {{độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ}} và chế độ XHCN.",
+            keys: ["xay dung dang", "nha nuoc phap quyen", "bao ve doc lap", "toan ven lanh tho", "che do xa hoi chu nghia"]
           },
           {
             head: "Mở rộng đối ngoại, nâng cao vị thế và uy tín quốc tế (0.500đ)",
-            detail: "Quan hệ đối ngoại ngày càng {{mở rộng và đi vào chiều sâu}}; {{vị thế và uy tín của Việt Nam}} trên trường quốc tế được nâng cao."
+            detail: "Quan hệ đối ngoại ngày càng {{mở rộng và đi vào chiều sâu}}; {{vị thế và uy tín của Việt Nam}} trên trường quốc tế được nâng cao.",
+            keys: ["doi ngoai", "chieu sau", "vi the", "uy tin", "truong quoc te"]
           }
         ]
       },
@@ -1895,15 +2308,18 @@ const essayList = [
         items: [
           {
             head: "Chấp hành chủ trương của Đảng, pháp luật Nhà nước (0.500đ)",
-            detail: "Chấp hành nghiêm {{đường lối, chủ trương, chính sách của Đảng}} và {{pháp luật của Nhà nước}}."
+            detail: "Chấp hành nghiêm {{đường lối, chủ trương, chính sách của Đảng}} và {{pháp luật của Nhà nước}}.",
+            keys: ["chap hanh", "duong loi chu truong", "phap luat", "chinh sach"]
           },
           {
             head: "Rèn luyện theo tấm gương đạo đức Hồ Chí Minh (0.500đ)",
-            detail: "Thường xuyên học tập, rèn luyện theo đạo đức Hồ Chí Minh: {{cần, kiệm, liêm, chính}}."
+            detail: "Thường xuyên học tập, rèn luyện theo đạo đức Hồ Chí Minh: {{cần, kiệm, liêm, chính}}.",
+            keys: ["dao duc ho chi minh", "can kiem liem chinh", "can kiem", "tam guong dao duc"]
           },
           {
             head: "Trau dồi chuyên môn, KH-CN và nhận thức chính trị đúng đắn (0.500đ)",
-            detail: "Trau dồi {{chuyên môn nghiệp vụ}}, tiếp thu {{khoa học, công nghệ tiên tiến}}; nhận thức đúng về {{độc lập dân tộc gắn liền với CNXH}}, vai trò lãnh đạo của Đảng và {{đại đoàn kết toàn dân tộc}}."
+            detail: "Trau dồi {{chuyên môn nghiệp vụ}}, tiếp thu {{khoa học, công nghệ tiên tiến}}; nhận thức đúng về {{độc lập dân tộc gắn liền với CNXH}}, vai trò lãnh đạo của Đảng và {{đại đoàn kết toàn dân tộc}}.",
+            keys: ["chuyen mon nghiep vu", "cong nghe tien tien", "doc lap dan toc", "vai tro lanh dao", "dai doan ket"]
           }
         ]
       },
@@ -1913,19 +2329,23 @@ const essayList = [
         items: [
           {
             head: "Xây dựng, chỉnh đốn Đảng và hệ thống chính trị",
-            detail: "Xây dựng Đảng {{trong sạch, vững mạnh toàn diện}}; kiên quyết {{phòng, chống tham nhũng, tiêu cực}}."
+            detail: "Xây dựng Đảng {{trong sạch, vững mạnh toàn diện}}; kiên quyết {{phòng, chống tham nhũng, tiêu cực}}.",
+            keys: ["xay dung chinh don dang", "tham nhung tieu cuc", "trong sach vung manh"]
           },
           {
             head: "Đổi mới mô hình tăng trưởng kinh tế",
-            detail: "Đẩy mạnh CNH, HĐH dựa trên {{khoa học – công nghệ, đổi mới sáng tạo và chuyển đổi số}}."
+            detail: "Đẩy mạnh CNH, HĐH dựa trên {{khoa học – công nghệ, đổi mới sáng tạo và chuyển đổi số}}.",
+            keys: ["mo hinh tang truong", "khoa hoc cong nghe", "doi moi sang tao", "chuyen doi so"]
           },
           {
             head: "Phát triển văn hóa, giữ vững quốc phòng – an ninh và đối ngoại",
-            detail: "Khơi dậy {{khát vọng phát triển đất nước phồn vinh, hạnh phúc}}; bảo vệ vững chắc Tổ quốc và {{hội nhập quốc tế sâu rộng}}."
+            detail: "Khơi dậy {{khát vọng phát triển đất nước phồn vinh, hạnh phúc}}; bảo vệ vững chắc Tổ quốc và {{hội nhập quốc tế sâu rộng}}.",
+            keys: ["khat vong", "phon vinh hanh phuc", "van hoa", "hoi nhap quoc te", "bao ve to quoc"]
           },
           {
             head: "Thực hiện đồng bộ ba đột phá chiến lược",
-            detail: "Hoàn thiện {{thể chế phát triển}}, phát triển {{nguồn nhân lực chất lượng cao}} và xây dựng {{kết cấu hạ tầng đồng bộ, hiện đại}}."
+            detail: "Hoàn thiện {{thể chế phát triển}}, phát triển {{nguồn nhân lực chất lượng cao}} và xây dựng {{kết cấu hạ tầng đồng bộ, hiện đại}}.",
+            keys: ["ba dot pha", "the che phat trien", "nhan luc chat luong cao", "ket cau ha tang"]
           }
         ]
       }
@@ -1952,14 +2372,155 @@ let state = {
   lockAllCorrectAtD: true,
   mobilePaletteOpen: false,
   shortOrder: shortList.map(s => s.id),
-  shortView: 'read', // 'read' | 'cloze' | 'blind' | 'flashcard'
+  shortView: 'read', // 'read' | 'cloze' | 'blind' | 'recall' | 'flashcard'
+  showShortHints: true,
+  shortRecallInputs: {},
+  shortRecallResults: {},
+  fcQueue: [],
+  fcFilterKey: 'all',
   fcShortIdx: 0,
   fcShortFlipped: false,
+  fcFrontHintOpen: false,
+  fcLastFeedback: '',
   allClozeOpen: false,
   allBlindOpen: false,
   essayId: 76,
-  essayMode: 'full' // 'full' | 'keywords' | 'mask'
+  essayMode: 'full', // 'full' | 'cloze' | 'keywords' | 'mask' | 'recall'
+  essayMindmapOpen: false,
+  essayRecallInputs: {},
+  essayRecallResults: {},
+  essayRecallHintOpen: {},
+  essayRecallLogicOpen: {}
 };
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function normalizeForMatch(str) {
+  let s = (str || '')
+    .toLowerCase()
+    .replace(/đ/g, 'd')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[“”"'.,;:!?()–—\-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const rules = [
+    [/\bkh\s*cn\b/g, 'khoa hoc cong nghe'],
+    [/\bkhcn\b/g, 'khoa hoc cong nghe'],
+    [/\bqp\s*an\b/g, 'quoc phong an ninh'],
+    [/\bqpan\b/g, 'quoc phong an ninh'],
+    [/\bdldt\b/g, 'doc lap dan toc'],
+    [/\bcnxh\b/g, 'chu nghia xa hoi'],
+    [/\bxhcn\b/g, 'xa hoi chu nghia'],
+    [/\bkttt\b/g, 'kinh te thi truong'],
+    [/\bcnh\s*hdh\b/g, 'cong nghiep hoa hien dai hoa'],
+    [/\bcnh\b/g, 'cong nghiep hoa'],
+    [/\bhdh\b/g, 'hien dai hoa'],
+    [/\bdtdcnd\b/g, 'dan toc dan chu nhan dan'],
+    [/\bhcm\b/g, 'ho chi minh'],
+    [/\bnaq\b/g, 'nguyen ai quoc'],
+    [/\bcmt8\b/g, 'cach mang thang 8'],
+    [/\bthang tam\b/g, 'thang 8'],
+    [/\bvndcch\b/g, 'viet nam dan chu cong hoa'],
+    [/\bmttq\b/g, 'mat tran to quoc'],
+    [/\bfdi\b/g, 'von dau tu nuoc ngoai'],
+    [/\bgionevo\b/g, 'geneve'],
+    [/\b3 chuong trinh\b/g, 'ba chuong trinh'],
+    [/\b3 dot pha\b/g, 'ba dot pha'],
+    [/\b2 nhiem vu\b/g, 'hai nhiem vu'],
+    [/\b3 yeu to\b/g, 'ba yeu to'],
+    [/\b4 thanh phan\b/g, 'bon thanh phan'],
+    [/\b5 yeu to\b/g, 'nam yeu to'],
+    [/\b3 mat tran\b/g, 'ba mat tran'],
+    [/\b3 hinh thuc\b/g, 'ba hinh thuc'],
+    [/\b11h30\b/g, '11h30'],
+    [/\b11 gio 30\b/g, '11h30'],
+    [/\bdan toc hoa\b/g, 'dan toc'],
+    [/\bkhoa hoc hoa\b/g, 'khoa hoc'],
+    [/\bdai chung hoa\b/g, 'dai chung']
+  ];
+  rules.forEach(([re, rep]) => {
+    s = s.replace(re, rep);
+  });
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+const STOP_WORDS_VI = new Set([
+  'cua', 'va', 'la', 'cho', 'cac', 'nhung', 'trong', 'voi', 've', 'de',
+  'den', 'tai', 'tu', 'su', 'duoc', 'bi', 'tren', 'duoi', 'qua', 'theo',
+  'khi', 'nhu', 'nay', 'do', 'co', 'lam', 'mot', 'cac', 'phut', 'ngay'
+]);
+
+function extractShortTokens(item) {
+  const tokens = [];
+  const re = /\{\{(.+?)\}\}/g;
+  let m;
+  while ((m = re.exec(item.ans)) !== null) {
+    tokens.push(m[1]);
+  }
+  return tokens;
+}
+
+function matchShortToken(normUser, rawToken) {
+  if (!normUser) return false;
+  const normTok = normalizeForMatch(rawToken);
+  if (!normTok) return false;
+
+  const userSlashFlat = normUser.replace(/\//g, ' ');
+  const tokSlashFlat = normTok.replace(/\//g, ' ');
+  if (normUser.includes(normTok) || userSlashFlat.includes(tokSlashFlat)) return true;
+
+  const words = tokSlashFlat
+    .split(' ')
+    .filter(w => w && !STOP_WORDS_VI.has(w));
+  if (!words.length) return false;
+
+  const userWordSet = new Set(userSlashFlat.split(' ').filter(Boolean));
+  const hitCount = words.filter(w => userWordSet.has(w) || (w.length >= 4 && userSlashFlat.includes(w))).length;
+
+  if (words.length === 1) return hitCount === 1;
+  if (words.length <= 3) return hitCount === words.length;
+  return hitCount >= Math.ceil(words.length * 0.6);
+}
+
+function evaluateShortInput(userText, item) {
+  const normUser = normalizeForMatch(userText);
+  const tokens = extractShortTokens(item);
+  const matched = [];
+  const missed = [];
+
+  tokens.forEach(tok => {
+    if (matchShortToken(normUser, tok)) matched.push(tok);
+    else missed.push(tok);
+  });
+
+  let status = 'miss';
+  if (matched.length === tokens.length && tokens.length > 0) status = 'ok';
+  else if (matched.length > 0) status = 'partial';
+
+  return { matched, missed, total: tokens.length, status };
+}
+
+function evaluateEssayItem(normUser, item) {
+  if (!normUser) return false;
+  const candidates = [];
+  if (Array.isArray(item.keys)) {
+    item.keys.forEach(k => candidates.push(normalizeForMatch(k)));
+  }
+  const tokenMatches = (item.detail || '').matchAll(/\{\{(.+?)\}\}/g);
+  for (const m of tokenMatches) {
+    const nt = normalizeForMatch(m[1]);
+    if (nt && nt.split(' ').length >= 2) candidates.push(nt);
+  }
+  return candidates.some(c => c && normUser.includes(c));
+}
 
 function fisherYates(arr) {
   const copy = [...arr];
@@ -2040,6 +2601,9 @@ function initApp() {
       if (isValidIdPermutation(p.shortOrder, shortList)) {
         state.shortOrder = p.shortOrder;
       }
+      if (typeof p.showShortHints === 'boolean') {
+        state.showShortHints = p.showShortHints;
+      }
     }
   } catch (e) {}
 
@@ -2066,7 +2630,8 @@ function saveApp() {
       mcqShuffleOpts: state.mcqShuffleOpts,
       lockAllCorrectAtD: state.lockAllCorrectAtD,
       mcqIndex: state.mcqIndex,
-      shortOrder: state.shortOrder
+      shortOrder: state.shortOrder,
+      showShortHints: state.showShortHints
     }));
   } catch (e) {}
   updateStats();
@@ -2602,14 +3167,21 @@ function setupTouchSwipe() {
 }
 
 // ============================================================================
-// PHẦN 2: CÂU HỎI NGẮN (ĐÁP ÁN CHUẨN + TỰ DÒ TỪ KHÓA + ẨN TỰ NHỚ + FLASHCARD)
+// PHẦN 2: CÂU HỎI NGẮN (ĐÁP ÁN CHUẨN + TỰ DÒ + TỰ GÕ NHỚ + FLASHCARD SRS)
 // ============================================================================
 function setShortView(v) {
   state.shortView = v;
-  ['read', 'cloze', 'blind', 'flashcard'].forEach(k => {
+  ['read', 'cloze', 'blind', 'recall', 'flashcard'].forEach(k => {
     const el = document.getElementById('short-view-' + k);
     if (el) el.classList.toggle('active', v === k);
   });
+  updateShortAuxBtn();
+  renderShortTab();
+}
+
+function toggleShortHints() {
+  state.showShortHints = !state.showShortHints;
+  saveApp();
   updateShortAuxBtn();
   renderShortTab();
 }
@@ -2618,6 +3190,12 @@ function updateShortAuxBtn() {
   const origBtn = document.getElementById('btn-short-orig');
   if (origBtn) {
     origBtn.style.display = isOriginalIdOrder(state.shortOrder, shortList) ? 'none' : 'inline-flex';
+  }
+  const hintBtn = document.getElementById('btn-short-hints');
+  if (hintBtn) {
+    hintBtn.textContent = state.showShortHints ? '💡 Mẹo: Bật' : '💡 Mẹo: Tắt';
+    hintBtn.style.borderColor = state.showShortHints ? 'var(--primary)' : '';
+    hintBtn.style.color = state.showShortHints ? 'var(--primary)' : '';
   }
   const btn = document.getElementById('btn-short-aux');
   if (!btn) return;
@@ -2642,16 +3220,44 @@ function toggleShortAux() {
   renderShortTab();
 }
 
-function onShortFilterChange() {
+function rebuildFcQueue(onlyWeak = false) {
+  const baseList = getFilteredShortList();
+  if (onlyWeak) {
+    state.fcQueue = baseList
+      .filter(s => state.shortStatus[s.id] === 'forgot' || state.shortStatus[s.id] === 'vague')
+      .map(s => s.id);
+  } else {
+    state.fcQueue = baseList.map(s => s.id);
+  }
+  state.fcFilterKey = document.getElementById('short-group-filter').value;
   state.fcShortIdx = 0;
   state.fcShortFlipped = false;
+  state.fcFrontHintOpen = false;
+  state.fcLastFeedback = '';
+}
+
+function ensureFcQueue() {
+  const f = document.getElementById('short-group-filter').value;
+  if (!state.fcQueue.length || state.fcFilterKey !== f) {
+    rebuildFcQueue(false);
+  }
+}
+
+function onShortFilterChange() {
+  rebuildFcQueue(false);
   renderShortTab();
+}
+
+function quickFilterShort(val) {
+  const sel = document.getElementById('short-group-filter');
+  if (sel) sel.value = val;
+  onShortFilterChange();
 }
 
 function shuffleShortQuestions() {
   const curList = getFilteredShortList();
-  const curId = (state.shortView === 'flashcard' && curList[state.fcShortIdx])
-    ? curList[state.fcShortIdx].id
+  const curId = (state.shortView === 'flashcard' && state.fcQueue[state.fcShortIdx])
+    ? state.fcQueue[state.fcShortIdx]
     : (curList[0] ? curList[0].id : undefined);
 
   state.shortOrder = avoidLeadingId(
@@ -2659,8 +3265,7 @@ function shuffleShortQuestions() {
     (ord) => getFilteredShortList(ord).map(x => x.id),
     curId
   );
-  state.fcShortIdx = 0;
-  state.fcShortFlipped = false;
+  rebuildFcQueue(false);
   saveApp();
   updateShortAuxBtn();
   renderShortTab();
@@ -2668,8 +3273,7 @@ function shuffleShortQuestions() {
 
 function resetShortOrder() {
   state.shortOrder = shortList.map(s => s.id);
-  state.fcShortIdx = 0;
-  state.fcShortFlipped = false;
+  rebuildFcQueue(false);
   saveApp();
   updateShortAuxBtn();
   renderShortTab();
@@ -2683,6 +3287,8 @@ function getFilteredShortList(orderArr = state.shortOrder) {
       if (!s) return false;
       if (f === 'g1' || f === 'g2' || f === 'g3') return s.grp === f;
       if (f === 'unmastered') return state.shortStatus[s.id] !== 'mastered';
+      if (f === 'forgot') return state.shortStatus[s.id] === 'forgot';
+      if (f === 'vague') return state.shortStatus[s.id] === 'vague';
       return true;
     });
 }
@@ -2712,46 +3318,222 @@ function markShort(id, st) {
   renderShortTab();
 }
 
+function rateShortFc(id, level) {
+  state.shortStatus[id] = level;
+
+  if (level === 'forgot') {
+    const ahead = state.fcQueue.slice(state.fcShortIdx + 1, state.fcShortIdx + 6);
+    if (!ahead.includes(id)) {
+      const insertAt = Math.min(state.fcQueue.length, state.fcShortIdx + 4);
+      state.fcQueue.splice(insertAt, 0, id);
+    }
+    state.fcLastFeedback = `🔴 Đã xếp Câu ${id} quay lại sau 3 thẻ để nhớ chắc!`;
+  } else if (level === 'vague') {
+    const ahead = state.fcQueue.slice(state.fcShortIdx + 1, state.fcShortIdx + 9);
+    if (!ahead.includes(id)) {
+      const insertAt = Math.min(state.fcQueue.length, state.fcShortIdx + 7);
+      state.fcQueue.splice(insertAt, 0, id);
+    }
+    state.fcLastFeedback = `🟡 Đã đánh dấu Câu ${id} mơ hồ — sẽ hỏi lại sau!`;
+  } else {
+    state.fcLastFeedback = `🟢 Tuyệt! Đã thuộc chắc Câu ${id}.`;
+  }
+
+  state.fcShortIdx++;
+  state.fcShortFlipped = false;
+  state.fcFrontHintOpen = false;
+  saveApp();
+  renderShortTab();
+}
+
+function saveShortRecallDraft(id, val) {
+  state.shortRecallInputs[id] = val;
+}
+
+function checkShortRecall(id, fromFlashcard = false) {
+  const item = shortList.find(x => x.id === id);
+  if (!item) return;
+  const inputId = fromFlashcard ? 'fc-short-input' : `short-recall-input-${id}`;
+  const el = document.getElementById(inputId);
+  const val = el ? el.value : (state.shortRecallInputs[id] || '');
+  state.shortRecallInputs[id] = val;
+  state.shortRecallResults[id] = evaluateShortInput(val, item);
+  if (fromFlashcard) {
+    state.fcShortFlipped = true;
+  }
+  renderShortTab();
+}
+
+function clearShortRecall(id) {
+  delete state.shortRecallInputs[id];
+  delete state.shortRecallResults[id];
+  renderShortTab();
+}
+
+function revealShortRecall(id) {
+  const item = shortList.find(x => x.id === id);
+  if (!item) return;
+  state.shortRecallResults[id] = {
+    matched: [],
+    missed: extractShortTokens(item),
+    total: extractShortTokens(item).length,
+    status: 'revealed'
+  };
+  renderShortTab();
+}
+
+function renderShortMasteryBar() {
+  const bar = document.getElementById('short-mastery-bar');
+  if (!bar) return;
+  const okCnt = shortList.filter(s => state.shortStatus[s.id] === 'mastered').length;
+  const vagueCnt = shortList.filter(s => state.shortStatus[s.id] === 'vague').length;
+  const forgotCnt = shortList.filter(s => state.shortStatus[s.id] === 'forgot').length;
+  const newCnt = shortList.length - okCnt - vagueCnt - forgotCnt;
+
+  bar.innerHTML = `
+    <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Tiến độ 30 câu ngắn:</div>
+    <div class="mastery-pills">
+      <button class="m-pill ok" onclick="quickFilterShort('all')">🟢 Thuộc chắc: ${okCnt}/30</button>
+      <button class="m-pill vague" onclick="quickFilterShort('vague')">🟡 Mơ hồ: ${vagueCnt}</button>
+      <button class="m-pill forgot" onclick="quickFilterShort('forgot')">🔴 Hay quên: ${forgotCnt}</button>
+      <button class="m-pill" onclick="quickFilterShort('unmastered')">⚪ Chưa học: ${newCnt}</button>
+    </div>
+  `;
+}
+
+function renderShortRecallFeedbackHtml(res) {
+  if (!res) return '';
+  const cls = res.status === 'ok' ? 'res-ok' : (res.status === 'partial' ? 'res-partial' : 'res-miss');
+  const headline = res.status === 'ok'
+    ? `✅ Chính xác đủ ${res.matched.length}/${res.total} từ khóa!`
+    : (res.status === 'partial'
+      ? `🟡 Trúng ${res.matched.length}/${res.total} từ khóa — bổ sung phần thiếu:`
+      : (res.status === 'revealed'
+        ? `👀 Đáp án chuẩn (${res.total} từ khóa cần nhớ):`
+        : `🔴 Chưa trúng từ khóa trọng tâm (0/${res.total}):`));
+
+  return `
+    <div class="recall-result-box ${cls}">
+      <div style="font-weight:800;">${headline}</div>
+      ${res.matched.length ? `
+        <div class="kw-chip-list">
+          ${res.matched.map(w => `<span class="kw-chip-ok">✓ ${w}</span>`).join('')}
+        </div>
+      ` : ''}
+      ${res.missed.length ? `
+        <div class="kw-chip-list">
+          ${res.missed.map(w => `<span class="kw-chip-miss">✕ ${w}</span>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderShortHintHtml(item) {
+  if (!state.showShortHints || !item.logic) return '';
+  return `
+    <div class="logic-hint-box">
+      <div><strong>💡 Mẹo nhớ nhanh:</strong> ${item.logic}</div>
+      ${item.pair ? `<div class="pair-warn-line">⚠️ ${item.pair}</div>` : ''}
+    </div>
+  `;
+}
+
 function renderShortTab() {
+  renderShortMasteryBar();
   const list = getFilteredShortList();
   const area = document.getElementById('short-content-area');
 
-  if (!list.length) {
-    area.innerHTML = `<div class="focus-card" style="text-align:center;">🎉 Bạn đã thuộc hết các câu trong nhóm này!</div>`;
+  if (!list.length && state.shortView !== 'flashcard') {
+    area.innerHTML = `<div class="focus-card" style="text-align:center;">🎉 Không có câu hỏi nào trong mục lọc này! Hãy chọn lại bộ lọc "Tất cả 30 câu".</div>`;
     return;
   }
 
   if (state.shortView === 'flashcard') {
-    if (state.fcShortIdx >= list.length) state.fcShortIdx = 0;
-    if (state.fcShortIdx < 0) state.fcShortIdx = list.length - 1;
-    const item = list[state.fcShortIdx];
+    ensureFcQueue();
+    if (!state.fcQueue.length) {
+      area.innerHTML = `<div class="focus-card" style="text-align:center;">🎉 Không có thẻ nào trong nhóm lọc này!</div>`;
+      return;
+    }
+
+    if (state.fcShortIdx >= state.fcQueue.length) {
+      const weakInSet = list.filter(s => state.shortStatus[s.id] === 'forgot' || state.shortStatus[s.id] === 'vague');
+      const okInSet = list.filter(s => state.shortStatus[s.id] === 'mastered').length;
+      area.innerHTML = `
+        <div class="fc-stage">
+          <div class="fc-card-modern" style="text-align:center; justify-content:center; gap:16px;">
+            <div style="font-size:2rem;">🎉</div>
+            <h3 style="font-size:1.18rem; font-weight:800;">Hoàn thành lượt ôn Flashcard!</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">
+              Thuộc chắc: <strong>${okInSet}/${list.length}</strong> • Còn Quên/Mơ hồ: <strong>${weakInSet.length}</strong>
+            </p>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              ${weakInSet.length ? `<button class="icon-btn" style="background:var(--warning); color:#fff; border-color:var(--warning);" onclick="rebuildFcQueue(true); renderShortTab();">🔁 Ôn tiếp ${weakInSet.length} câu Quên &amp; Mơ hồ</button>` : ''}
+              <button class="icon-btn" style="background:var(--primary); color:#fff; border-color:var(--primary);" onclick="rebuildFcQueue(false); renderShortTab();">🔄 Học lại từ đầu</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (state.fcShortIdx < 0) state.fcShortIdx = 0;
+    const cardId = state.fcQueue[state.fcShortIdx];
+    const item = shortList.find(x => x.id === cardId) || list[0];
     const st = state.shortStatus[item.id] || '';
+    const tokens = extractShortTokens(item);
+    const draftVal = state.shortRecallInputs[item.id] || '';
+    const recRes = state.shortRecallResults[item.id];
 
     area.innerHTML = `
       <div class="fc-stage">
+        ${state.fcLastFeedback ? `<div style="margin-bottom:10px; text-align:center; font-size:0.83rem; font-weight:700; color:var(--primary);">${state.fcLastFeedback}</div>` : ''}
         <div class="fc-card-modern">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:6px;">
-              <span class="q-num-pill">Thẻ ${state.fcShortIdx + 1}/${list.length} • Câu ${item.id}</span>
+              <span class="q-num-pill">Thẻ ${state.fcShortIdx + 1}/${state.fcQueue.length} • Câu ${item.id}</span>
+              <span class="mini-status-pill">Cần nhớ ${tokens.length} từ khóa</span>
             </div>
-            <div style="font-size:1.1rem; font-weight:800; margin-bottom:16px;">${item.q}</div>
+            <div style="font-size:1.1rem; font-weight:800; margin-bottom:14px;">${item.q}</div>
 
             ${state.fcShortFlipped ? `
+              ${recRes ? `<div style="margin-bottom:12px;">${renderShortRecallFeedbackHtml(recRes)}</div>` : ''}
               <div class="short-ans-box">
                 ${formatShortAnswerHtml(item.ans, 'read', true)}
               </div>
+              <div style="margin-top:10px;">${renderShortHintHtml(item)}</div>
               ${item.warn ? `<div class="warning-banner" style="margin-top:10px;">${item.warn}</div>` : ''}
             ` : `
-              <div style="padding:36px 16px; text-align:center; background:var(--bg-subtle); border:2px dashed var(--border-strong); border-radius:14px; cursor:pointer;" onclick="flipShortFc()">
-                <div style="font-size:1rem; font-weight:700; color:var(--primary);">👆 Chạm để xem đáp án</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${state.fcFrontHintOpen && item.logic ? `<div class="logic-hint-box"><strong>💡 Gợi ý logic:</strong> ${item.logic}</div>` : ''}
+                <div class="recall-input-row">
+                  <input type="text" class="recall-input" id="fc-short-input"
+                    value="${escapeHtml(draftVal)}"
+                    placeholder="Gõ nhẩm từ khóa (Enter để chấm)..."
+                    oninput="saveShortRecallDraft(${item.id}, this.value)"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();checkShortRecall(${item.id}, true);}" />
+                  <button class="icon-btn" style="background:var(--primary); color:#fff; border-color:var(--primary);" onclick="checkShortRecall(${item.id}, true)">🔍 Chấm</button>
+                </div>
+                <div style="padding:22px 16px; text-align:center; background:var(--bg-subtle); border:2px dashed var(--border-strong); border-radius:14px; cursor:pointer;" onclick="flipShortFc()">
+                  <div style="font-size:0.96rem; font-weight:700; color:var(--primary);">👆 Hoặc chạm vào đây để lật xem đáp án</div>
+                </div>
+                ${item.logic ? `
+                  <div style="text-align:right;">
+                    <button class="srs-btn" onclick="state.fcFrontHintOpen=!state.fcFrontHintOpen; renderShortTab();">
+                      ${state.fcFrontHintOpen ? '🙈 Ẩn gợi ý logic' : '💡 Gợi ý logic trước khi lật'}
+                    </button>
+                  </div>
+                ` : ''}
               </div>
             `}
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
-            <button class="icon-btn" style="padding:6px 12px; font-size:0.82rem; ${st==='mastered'?'background:var(--success);color:#fff;border-color:var(--success);':''}" onclick="markShort(${item.id}, 'mastered')">
-              ${st === 'mastered' ? '🟢 Đã thuộc' : '⚪ Đánh dấu thuộc'}
-            </button>
+            <div class="srs-btn-group">
+              <button class="srs-btn ${st==='forgot'?'act-forgot':''}" onclick="rateShortFc(${item.id}, 'forgot')" title="Đưa thẻ quay lại sau 3 thẻ">🔴 Quên (Học lại)</button>
+              <button class="srs-btn ${st==='vague'?'act-vague':''}" onclick="rateShortFc(${item.id}, 'vague')" title="Hỏi lại sau 6 thẻ">🟡 Mơ hồ</button>
+              <button class="srs-btn ${st==='mastered'?'act-mastered':''}" onclick="rateShortFc(${item.id}, 'mastered')">🟢 Thuộc chắc</button>
+            </div>
             <div style="display:flex; gap:6px;">
               <button class="icon-btn" style="padding:6px 10px;" onclick="stepShortFc(-1)">⬅️</button>
               <button class="icon-btn" style="padding:6px 12px;" onclick="flipShortFc()">🔄 Lật</button>
@@ -2761,6 +3543,55 @@ function renderShortTab() {
         </div>
       </div>
     `;
+    return;
+  }
+
+  if (state.shortView === 'recall') {
+    area.innerHTML = `<div class="short-grid">
+      ${list.map(item => {
+        const st = state.shortStatus[item.id] || '';
+        const tokens = extractShortTokens(item);
+        const draftVal = state.shortRecallInputs[item.id] || '';
+        const res = state.shortRecallResults[item.id];
+        const showAns = !!res;
+
+        return `<div class="scard ${st}">
+          <div class="scard-head">
+            <div class="scard-q">${item.q}</div>
+            <span class="mini-status-pill" style="flex-shrink:0;">${tokens.length} ý</span>
+          </div>
+
+          <div class="recall-input-row">
+            <input type="text" class="recall-input" id="short-recall-input-${item.id}"
+              value="${escapeHtml(draftVal)}"
+              placeholder="Gõ các từ khóa nhớ được (không dấu cũng được)..."
+              oninput="saveShortRecallDraft(${item.id}, this.value)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();checkShortRecall(${item.id}, false);}" />
+            <button class="icon-btn" style="background:var(--primary); color:#fff; border-color:var(--primary);" onclick="checkShortRecall(${item.id}, false)">🔍 Chấm</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div class="srs-btn-group">
+              <button class="srs-btn ${st==='forgot'?'act-forgot':''}" onclick="markShort(${item.id}, 'forgot')">🔴 Quên</button>
+              <button class="srs-btn ${st==='vague'?'act-vague':''}" onclick="markShort(${item.id}, 'vague')">🟡 Mơ hồ</button>
+              <button class="srs-btn ${st==='mastered'?'act-mastered':''}" onclick="markShort(${item.id}, 'mastered')">🟢 Thuộc</button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${res ? `<button class="srs-btn" onclick="clearShortRecall(${item.id})">🔄 Thử lại</button>` : `<button class="srs-btn" onclick="revealShortRecall(${item.id})">👀 Xem đáp án</button>`}
+            </div>
+          </div>
+
+          ${res ? renderShortRecallFeedbackHtml(res) : ''}
+
+          ${showAns ? `
+            <div class="short-ans-box">
+              <div class="short-ans-content">${formatShortAnswerHtml(item.ans, 'read', true)}</div>
+            </div>
+            ${renderShortHintHtml(item)}
+          ` : ''}
+        </div>`;
+      }).join('')}
+    </div>`;
     return;
   }
 
@@ -2776,9 +3607,11 @@ function renderShortTab() {
       return `<div class="scard ${st}">
         <div class="scard-head">
           <div class="scard-q">${item.q}</div>
-          <button class="icon-btn" style="padding:4px 10px; min-height:30px; font-size:0.78rem; flex-shrink:0; ${st==='mastered'?'background:var(--success);color:#fff;border-color:var(--success);':''}" onclick="markShort(${item.id}, 'mastered')">
-            ${st === 'mastered' ? '🟢 Đã thuộc' : '⚪ Thuộc'}
-          </button>
+          <div class="srs-btn-group" style="flex-shrink:0;">
+            <button class="srs-btn ${st==='forgot'?'act-forgot':''}" onclick="markShort(${item.id}, 'forgot')" title="Đánh dấu hay quên">🔴</button>
+            <button class="srs-btn ${st==='vague'?'act-vague':''}" onclick="markShort(${item.id}, 'vague')" title="Đánh dấu mơ hồ">🟡</button>
+            <button class="srs-btn ${st==='mastered'?'act-mastered':''}" onclick="markShort(${item.id}, 'mastered')" title="Đã thuộc chắc">${st === 'mastered' ? '🟢 Thuộc' : '⚪ Thuộc'}</button>
+          </div>
         </div>
 
         <div class="short-ans-box ${blindCls}" ${blindClick}>
@@ -2787,6 +3620,7 @@ function renderShortTab() {
           </div>
         </div>
 
+        ${!isBlind ? renderShortHintHtml(item) : ''}
         ${item.warn ? `<div class="warning-banner">${item.warn}</div>` : ''}
       </div>`;
     }).join('')}
@@ -2799,17 +3633,30 @@ function flipShortFc() {
 }
 
 function stepShortFc(d) {
+  ensureFcQueue();
   state.fcShortIdx += d;
+  if (state.fcShortIdx < 0) state.fcShortIdx = 0;
+  if (state.fcShortIdx > state.fcQueue.length) state.fcShortIdx = state.fcQueue.length;
   state.fcShortFlipped = false;
+  state.fcFrontHintOpen = false;
+  state.fcLastFeedback = '';
   renderShortTab();
 }
 
 // ============================================================================
-// PHẦN 3: TỰ LUẬN DÀI (TRÌNH BÀY TRỰC QUAN, GẠCH ĐẦU DÒNG CHUẨN MỰC, CÔ ĐỌNG)
+// PHẦN 3: TỰ LUẬN DÀI (TRÌNH BÀY TRỰC QUAN, HIỂU BẢN CHẤT & TỰ GÕ SƯỜN Ý)
 // ============================================================================
+function toggleEssayMindmap() {
+  state.essayMindmapOpen = !state.essayMindmapOpen;
+  const body = document.getElementById('essay-mindmap-body');
+  const arrow = document.getElementById('mindmap-arrow');
+  if (body) body.style.display = state.essayMindmapOpen ? 'grid' : 'none';
+  if (arrow) arrow.textContent = state.essayMindmapOpen ? '▲ Thu gọn' : '▼ Mở xem';
+}
+
 function setEssayMode(mode) {
   state.essayMode = mode;
-  ['full', 'cloze', 'keywords', 'mask'].forEach(k => {
+  ['full', 'cloze', 'keywords', 'mask', 'recall'].forEach(k => {
     const el = document.getElementById('essay-mode-' + k);
     if (el) el.classList.toggle('active', mode === k);
   });
@@ -2823,6 +3670,41 @@ function formatEssayDetailHtml(detailText, mode) {
     }
     return `<span class="kw-inline">${word}</span>`;
   });
+}
+
+function saveEssayRecallDraft(essayId, secIdx, val) {
+  state.essayRecallInputs[`${essayId}_${secIdx}`] = val;
+}
+
+function gradeEssaySection(essayId, secIdx) {
+  const key = `${essayId}_${secIdx}`;
+  const el = document.getElementById(`essay-recall-input-${essayId}-${secIdx}`);
+  const val = el ? el.value : (state.essayRecallInputs[key] || '');
+  state.essayRecallInputs[key] = val;
+
+  const essay = essayList.find(x => x.id === essayId);
+  if (!essay || !essay.sections[secIdx]) return;
+
+  const normUser = normalizeForMatch(val);
+  const matchedIndices = essay.sections[secIdx].items.map(it => evaluateEssayItem(normUser, it));
+  state.essayRecallResults[key] = { matchedIndices, revealed: false };
+  renderEssayTab();
+}
+
+function revealEssaySection(essayId, secIdx) {
+  const key = `${essayId}_${secIdx}`;
+  const essay = essayList.find(x => x.id === essayId);
+  if (!essay || !essay.sections[secIdx]) return;
+  const matchedIndices = essay.sections[secIdx].items.map(() => false);
+  state.essayRecallResults[key] = { matchedIndices, revealed: true };
+  renderEssayTab();
+}
+
+function clearEssayRecall(essayId, secIdx) {
+  const key = `${essayId}_${secIdx}`;
+  delete state.essayRecallInputs[key];
+  delete state.essayRecallResults[key];
+  renderEssayTab();
 }
 
 function renderEssayTab() {
@@ -2849,18 +3731,93 @@ function renderEssayTab() {
 
   const isKeywordsOnly = state.essayMode === 'keywords';
   const isMask = state.essayMode === 'mask';
+  const isRecall = state.essayMode === 'recall';
+  const logicOpen = !isRecall || !!state.essayRecallLogicOpen[e.id];
 
   const view = document.getElementById('essay-main-view');
   view.innerHTML = `
     <div class="essay-single-card ${isKeywordsOnly ? 'keywords-only' : ''}">
       <div class="essay-q-header">
         <div class="essay-q-title">${e.fullQ}</div>
+        ${isRecall && e.logic ? `
+          <button class="srs-btn" onclick="state.essayRecallLogicOpen[${e.id}]=!state.essayRecallLogicOpen[${e.id}]; renderEssayTab();">
+            ${logicOpen ? '🙈 Ẩn bản chất' : '💡 Gợi ý bản chất 10 giây'}
+          </button>
+        ` : ''}
       </div>
 
-      ${e.sections.map(sec => `
+      ${(e.logic && logicOpen) ? `
+        <div class="essay-logic-box">
+          <div><strong>💡 Bản chất 10 giây:</strong> ${e.logic}</div>
+          ${e.frameTip ? `<div style="margin-top:4px; font-size:0.84rem;"><strong>🧠 Mẹo khung &amp; chia điểm:</strong> ${e.frameTip}</div>` : ''}
+        </div>
+      ` : ''}
+
+      ${isRecall ? e.sections.map((sec, secIdx) => {
+        const key = `${e.id}_${secIdx}`;
+        const draft = state.essayRecallInputs[key] || '';
+        const res = state.essayRecallResults[key];
+        const hintOpen = !!state.essayRecallHintOpen[key];
+        const hitCount = res ? res.matchedIndices.filter(Boolean).length : 0;
+        const total = sec.items.length;
+
+        return `
+          <div class="essay-recall-sec">
+            <div class="essay-recall-head">
+              <div style="font-weight:800; color:var(--primary); font-size:0.96rem;">${sec.title}</div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="mini-status-pill">Cần nhớ ${total} ý</span>
+                ${sec.chain ? `<button class="srs-btn" onclick="state.essayRecallHintOpen['${key}']=!state.essayRecallHintOpen['${key}']; renderEssayTab();">${hintOpen ? '🙈 Ẩn công thức' : '🔑 Hé lộ công thức'}</button>` : ''}
+              </div>
+            </div>
+
+            ${(hintOpen && sec.chain) ? `<div class="logic-hint-box"><strong>🔑 Công thức nhớ:</strong> ${sec.chain}</div>` : ''}
+            ${sec.note ? `<div class="warning-banner">${sec.note}</div>` : ''}
+
+            <textarea class="recall-textarea" id="essay-recall-input-${e.id}-${secIdx}"
+              placeholder="Gõ nhanh sườn ý / từ khóa bạn nhớ cho phần này (không cần gõ dấu hoặc viết đủ câu dài; Ctrl+Enter để chấm ngay)..."
+              oninput="saveEssayRecallDraft(${e.id}, ${secIdx}, this.value)"
+              onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();gradeEssaySection(${e.id}, ${secIdx});}">${escapeHtml(draft)}</textarea>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="icon-btn" style="background:var(--primary); color:#fff; border-color:var(--primary);" onclick="gradeEssaySection(${e.id}, ${secIdx})">🔍 Chấm sườn ý</button>
+                <button class="icon-btn" onclick="revealEssaySection(${e.id}, ${secIdx})">👁️ Hiện đáp án</button>
+                <button class="icon-btn" onclick="clearEssayRecall(${e.id}, ${secIdx})">🔄 Xóa làm lại</button>
+              </div>
+              ${res ? `
+                <span class="mini-status-pill" style="${hitCount===total ? 'background:var(--success-soft);border-color:var(--success);color:var(--success-dark);' : 'background:var(--warning-soft);border-color:var(--warning);color:var(--warning-dark);'}">
+                  ${res.revealed ? `Đáp án chuẩn (${total} ý)` : `Trúng ${hitCount}/${total} ý (${Math.round(hitCount*100/total)}%)`}
+                </span>
+              ` : ''}
+            </div>
+
+            ${res ? `
+              <div class="essay-dash-list" style="margin-top:6px;">
+                ${sec.items.map((it, idx) => {
+                  const ok = res.matchedIndices[idx];
+                  const itemCls = res.revealed ? '' : (ok ? 'recalled-ok' : 'recalled-miss');
+                  const tag = res.revealed ? '' : (ok ? '<strong style="color:var(--success-dark);">[✅ Trúng]</strong> ' : '<strong style="color:var(--danger-dark);">[❌ Thiếu ý này]</strong> ');
+                  return `
+                    <div class="essay-dash-item ${itemCls}">
+                      <span class="essay-dash-mark">-</span>
+                      <div class="essay-dash-body">
+                        ${tag}<span class="essay-key-head">${it.head}</span><span class="essay-key-detail">: ${formatEssayDetailHtml(it.detail, 'full')}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('') : e.sections.map(sec => `
         <div class="essay-section-block">
           <div class="essay-sec-title">
-            <div>${sec.title}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span>${sec.title}</span>
+              <span class="mini-status-pill">${sec.items.length} ý</span>
+            </div>
             ${sec.chain ? `<div style="font-size:0.79rem; font-weight:600; color:var(--text-secondary); margin-top:3px;">🔑 Công thức nhớ: ${sec.chain}</div>` : ''}
           </div>
           ${sec.note ? `<div class="warning-banner" style="margin-bottom:12px;">${sec.note}</div>` : ''}
