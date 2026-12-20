@@ -987,9 +987,27 @@
     .scard-q {
       font-weight: 700;
       font-size: 0.98rem;
+      line-height: 1.62;
       color: var(--text);
       flex: 1;
       min-width: 0;
+    }
+
+    .q-kw {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border-bottom: 2px solid #f59e0b;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    [data-theme="dark"] .q-kw {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border-bottom-color: #f59e0b;
     }
 
     .kw-inline {
@@ -1704,6 +1722,7 @@
             <option value="forgot">🔴 Đang hay quên</option>
             <option value="vague">🟡 Còn mơ hồ</option>
           </select>
+          <button class="icon-btn" id="btn-short-qkw" onclick="toggleShortQKw()" title="Bật/tắt tô sáng keyword nhận diện trong đề bài (tắt để tập nhìn đề gốc như đi thi)">🖍️ Tô đề: Bật</button>
           <button class="icon-btn" id="btn-short-hints" onclick="toggleShortHints()" title="Bật/tắt mẹo nhớ nhanh & câu hay nhầm">💡 Mẹo</button>
           <button class="icon-btn" id="btn-short-shuffle" onclick="shuffleShortQuestions()" title="Đảo ngẫu nhiên câu ngắn & Flashcard (Fisher-Yates)">🔀 Đảo</button>
           <button class="icon-btn" id="btn-short-orig" onclick="resetShortOrder()" style="display:none;" title="Quay về thứ tự gốc 46–75">↩️ Gốc</button>
@@ -1835,101 +1854,101 @@ const mcqList = [
 // 2. DỮ LIỆU 30 CÂU HỎI NGẮN (CÔ ĐỌNG, GẠCH ĐẦU DÒNG RÕ RÀNG, CHUẨN GIÁO TRÌNH)
 // ============================================================================
 const shortList = [
-  { id: 46, grp: "g1", q: "Câu 46. Đối tượng nghiên cứu của khoa học Lịch sử Đảng Cộng sản Việt Nam.",
+  { id: 46, grp: "g1", q: "Câu 46. {{Đối tượng nghiên cứu}} của khoa học {{Lịch sử Đảng}} Cộng sản Việt Nam.",
     logic: "3 chữ khóa theo dòng thời gian: Ra đời ➔ Phát triển ➔ Hoạt động lãnh đạo.",
     ans: "{{Sự ra đời}}, {{phát triển}} và {{hoạt động lãnh đạo}} của Đảng qua các thời kỳ lịch sử." },
-  { id: 47, grp: "g1", q: "Câu 47. Thời gian, địa điểm, thành phần dự Hội nghị thành lập Đảng Cộng sản Việt Nam.",
+  { id: 47, grp: "g1", q: "Câu 47. {{Thời gian, địa điểm, thành phần}} dự {{Hội nghị thành lập Đảng}} Cộng sản Việt Nam.",
     logic: "Nhớ 3 phần: 6/1–7/2/1930 • Cửu Long (Hồng Kông) • 2 ĐDCSĐ (Cửu–Cảnh) + 2 ANCSĐ (Liêm–Thiệu) + NAQ chủ trì.",
     ans: "- Thời gian: Từ ngày {{6/1 đến 7/2/1930}}.\n- Địa điểm: {{Cửu Long (Hồng Kông)}}.\n- Thành phần: 2 đại biểu Đông Dương Cộng sản Đảng ({{Trịnh Đình Cửu, Nguyễn Đức Cảnh}}), 2 đại biểu An Nam Cộng sản Đảng ({{Châu Văn Liêm, Nguyễn Thiệu}}), do {{Nguyễn Ái Quốc}} (đại biểu Quốc tế Cộng sản) chủ trì." },
-  { id: 48, grp: "g1", q: "Câu 48. Cương lĩnh chính trị đầu tiên xác định nhiệm vụ chủ yếu trước mắt của cách mạng Việt Nam là gì?",
+  { id: 48, grp: "g1", q: "Câu 48. {{Cương lĩnh chính trị đầu tiên}} xác định {{nhiệm vụ chủ yếu trước mắt}} của cách mạng Việt Nam là gì?",
     logic: "Mục tiêu trước mắt Cương lĩnh 2/1930: Đánh đế quốc Pháp ➔ Giành độc lập hoàn toàn.",
     pair: "Phân biệt với Câu 49 (hỏi về LỰC LƯỢNG cách mạng).",
     ans: "{{Đánh đổ đế quốc chủ nghĩa Pháp}}, làm cho {{nước Nam hoàn toàn độc lập}}." },
-  { id: 49, grp: "g1", q: "Câu 49. Cương lĩnh chính trị đầu tiên xác định lực lượng cách mạng.",
+  { id: 49, grp: "g1", q: "Câu 49. {{Cương lĩnh chính trị đầu tiên}} xác định {{lực lượng cách mạng}}.",
     logic: "Nòng cốt: Công – Nông (Công nhân lãnh đạo) + Đoàn kết toàn lực lượng tiến bộ, yêu nước.",
     ans: "{{Công nhân, nông dân}} là lực lượng cơ bản, trong đó {{giai cấp công nhân lãnh đạo}}; đồng thời chủ trương {{đoàn kết tất cả các giai cấp, lực lượng tiến bộ, yêu nước}}, tập trung chống đế quốc và tay sai." },
-  { id: 50, grp: "g1", q: "Câu 50. Quy luật ra đời của Đảng Cộng sản Việt Nam.",
+  { id: 50, grp: "g1", q: "Câu 50. {{Quy luật ra đời}} của Đảng Cộng sản Việt Nam.",
     logic: "Công thức 3 yếu tố đặc thù Việt Nam: Mác–Lênin + Công nhân + Yêu nước (phương Tây chỉ có 2 yếu tố đầu).",
     ans: "Kết hợp 3 yếu tố: {{Chủ nghĩa Mác - Lênin}}, {{phong trào công nhân}} và {{phong trào yêu nước}}." },
-  { id: 51, grp: "g1", q: "Câu 51. Vai trò lãnh đạo của Đảng Cộng sản Đông Dương trong Luận cương Chính trị tháng 10 năm 1930.",
+  { id: 51, grp: "g1", q: "Câu 51. {{Vai trò lãnh đạo của Đảng}} Cộng sản Đông Dương trong {{Luận cương Chính trị tháng 10 năm 1930}}.",
     logic: "Chốt đúng 1 cụm khóa: Điều kiện cốt yếu ➔ Thắng lợi của cách mạng.",
     ans: "Sự lãnh đạo của Đảng là {{điều kiện cốt yếu}} cho {{thắng lợi của cách mạng}}." },
-  { id: 52, grp: "g1", q: "Câu 52. Trong nội dung chuyển hướng chỉ đạo chiến lược của Đảng (1939-1945) xác định nhiệm vụ trung tâm của Đảng và nhân dân ta trong giai đoạn hiện tại là gì?",
+  { id: 52, grp: "g1", q: "Câu 52. Trong nội dung {{chuyển hướng chỉ đạo chiến lược}} của Đảng {{(1939-1945)}} xác định {{nhiệm vụ trung tâm}} của Đảng và nhân dân ta trong giai đoạn hiện tại là gì?",
     logic: "Thế chiến II nổ ra, thời cơ đến gần ➔ dồn toàn lực chuẩn bị Khởi nghĩa vũ trang.",
     ans: "{{Xúc tiến chuẩn bị khởi nghĩa vũ trang}}." },
-  { id: 53, grp: "g1", q: "Câu 53. Ý nghĩa chủ trương chuyển hướng chiến lược của Đảng ta giai đoạn 1939-1945.",
+  { id: 53, grp: "g1", q: "Câu 53. {{Ý nghĩa}} chủ trương {{chuyển hướng chiến lược}} của Đảng ta giai đoạn {{1939-1945}}.",
     logic: "Mạch logic: Ngọn cờ dẫn đường ➔ Đánh Pháp, đuổi Nhật ➔ Độc lập dân tộc & Tự do nhân dân.",
     ans: "Là {{ngọn cờ dẫn đường}} cho nhân dân ta tiến lên giành thắng lợi trong sự nghiệp {{đánh Pháp, đuổi Nhật}}, giành {{độc lập cho dân tộc và tự do cho nhân dân}}." },
-  { id: 54, grp: "g1", q: "Câu 54. Năm 1943, trong bản Đề cương văn hóa Việt Nam của đồng chí Trường Chinh có đề ra những nguyên tắc xây dựng nền văn hóa mới Việt Nam. Đó là những nguyên tắc nào?",
+  { id: 54, grp: "g1", q: "Câu 54. {{Năm 1943}}, trong bản {{Đề cương văn hóa Việt Nam}} của đồng chí Trường Chinh có đề ra những {{nguyên tắc xây dựng nền văn hóa mới}} Việt Nam. Đó là những nguyên tắc nào?",
     logic: "3 chữ 'Hóa': Dân tộc hóa – Khoa học hóa – Đại chúng hóa.",
     ans: "- {{Dân tộc hóa}}\n- {{Khoa học hóa}}\n- {{Đại chúng hóa}}" },
-  { id: 55, grp: "g1", q: "Câu 55. Ý nghĩa Tuyên ngôn Độc lập ngày 2-9-1945 do Hồ Chí Minh đọc tại quảng trường Ba Đình, Hà Nội.",
+  { id: 55, grp: "g1", q: "Câu 55. {{Ý nghĩa}} {{Tuyên ngôn Độc lập ngày 2-9-1945}} do Hồ Chí Minh đọc tại quảng trường Ba Đình, Hà Nội.",
     logic: "3 vế cảm xúc: Thiên anh hùng ca ➔ Sức mạnh & Niềm tin ➔ Giành và giữ độc lập, tự do.",
     ans: "Là {{thiên anh hùng ca chiến đấu và chiến thắng}}, chứa chan {{sức mạnh và niềm tin}}, tràn đầy lòng tự hào và ý chí đấu tranh của nhân dân Việt Nam trong sự nghiệp {{giành và giữ nền độc lập, tự do}}." },
-  { id: 56, grp: "g2", q: "Câu 56. Ngày 3-9-1945, trong phiên họp đầu tiên của Hội đồng Chính phủ, Hồ Chí Minh đề nghị nhiệm vụ đầu tiên về xây dựng văn hoá của nước Việt Nam độc lập là những nhiệm vụ nào?",
+  { id: 56, grp: "g2", q: "Câu 56. {{Ngày 3-9-1945}}, trong phiên họp đầu tiên của Hội đồng Chính phủ, Hồ Chí Minh đề nghị {{nhiệm vụ đầu tiên về xây dựng văn hoá}} của nước Việt Nam độc lập là những nhiệm vụ nào?",
     logic: "Họp 3/9/1945 hỏi riêng VĂN HÓA ➔ 2 việc: Xóa mù chữ + Giáo dục tinh thần.",
     pair: "Khác Câu 57 (25/11/1945: 4 nhiệm vụ cấp bách toàn diện).",
     ans: "{{Chống nạn mù chữ}} và {{giáo dục lại tinh thần nhân dân}}." },
-  { id: 57, grp: "g2", q: "Câu 57. Ngày 25-11-1945, BCH TW Đảng ra chỉ thị về “Kháng chiến, kiến quốc” đã nêu bốn nhiệm vụ chủ yếu và cấp bách, gồm những nhiệm vụ nào?",
+  { id: 57, grp: "g2", q: "Câu 57. {{Ngày 25-11-1945}}, BCH TW Đảng ra chỉ thị về {{“Kháng chiến, kiến quốc”}} đã nêu {{bốn nhiệm vụ chủ yếu và cấp bách}}, gồm những nhiệm vụ nào?",
     logic: "4 việc cấp bách 1945: Giữ chính quyền – Đánh Pháp – Dẹp nội phản – Cứu dân (cải thiện đời sống).",
     pair: "Khác Câu 56 (3/9/1945 chỉ hỏi riêng văn hóa).",
     ans: "- {{Củng cố chính quyền cách mạng}}\n- {{Chống thực dân Pháp xâm lược}}\n- {{Bài trừ nội phản}}\n- {{Cải thiện đời sống nhân dân}}" },
-  { id: 58, grp: "g2", q: "Câu 58. Thời gian, địa điểm Đại hội đại biểu toàn quốc lần thứ II.",
+  { id: 58, grp: "g2", q: "Câu 58. {{Thời gian, địa điểm}} {{Đại hội đại biểu toàn quốc lần thứ II}}.",
     logic: "Đại hội II (1951): Tháng 2/1951 (11–19/2) tại Vinh Quang, Chiêm Hóa, Tuyên Quang.",
     ans: "- Thời gian: Từ ngày {{11 đến 19/2/1951}}.\n- Địa điểm: Tại {{xã Vinh Quang, huyện Chiêm Hóa, tỉnh Tuyên Quang}}." },
-  { id: 59, grp: "g2", q: "Câu 59. Thế nào là kháng chiến toàn dân?",
+  { id: 59, grp: "g2", q: "Câu 59. Thế nào là {{kháng chiến toàn dân}}?",
     logic: "3 chữ DÂN: Sức dân, Lực dân, Tài dân ➔ Toàn dân tham gia kháng chiến.",
     ans: "Là đem toàn bộ {{sức dân, lực dân, tài dân}}, động viên {{toàn dân tích cực tham gia kháng chiến}}." },
-  { id: 60, grp: "g2", q: "Câu 60. Hội nghị Geneve (Giơnevơ, Thụy Sỹ) 1954 kết thúc thắng lợi có ý nghĩa gì đối với cách mạng Việt Nam?",
+  { id: 60, grp: "g2", q: "Câu 60. {{Hội nghị Geneve}} (Giơnevơ, Thụy Sỹ) {{1954}} kết thúc thắng lợi có {{ý nghĩa}} gì đối với cách mạng Việt Nam?",
     logic: "2 ý: Mở trang sử mới (VN) + Mở đường độc lập, thống nhất (3 nước Đông Dương).",
     ans: "Mở ra {{một trang sử mới}} cho dân tộc Việt Nam, {{mở đường cho cuộc đấu tranh giành độc lập, thống nhất hoàn toàn}} cho nhân dân 3 nước Đông Dương sau này." },
-  { id: 61, grp: "g2", q: "Câu 61. Hội nghị Trung ương lần thứ 15, tháng 1-1959 của Đảng đã ra nghị quyết về cách mạng miền Nam với tinh thần cơ bản là gì?",
+  { id: 61, grp: "g2", q: "Câu 61. {{Hội nghị Trung ương lần thứ 15}}, tháng {{1-1959}} của Đảng đã ra nghị quyết về {{cách mạng miền Nam}} với {{tinh thần cơ bản}} là gì?",
     logic: "TW 15 (1959) cho phép dùng vũ trang ở miền Nam: Bạo lực CM (Chính trị + Vũ trang) ➔ Khởi nghĩa giành chính quyền.",
     ans: "Tiếp tục cuộc {{cách mạng dân tộc dân chủ nhân dân}}, sử dụng {{bạo lực cách mạng}} với hai lực lượng {{chính trị và vũ trang}}, kết hợp đấu tranh chính trị với quân sự, tiến tới {{khởi nghĩa vũ trang giành chính quyền}} về tay nhân dân." },
-  { id: 62, grp: "g2", q: "Câu 62. Tháng 9 năm 1960, Đại hội đại biểu toàn quốc lần thứ III của Đảng họp tại Thủ đô Hà Nội xác định đường lối chung của cách mạng Việt Nam là gì?",
+  { id: 62, grp: "g2", q: "Câu 62. Tháng 9 năm 1960, {{Đại hội}} đại biểu toàn quốc {{lần thứ III}} của Đảng họp tại Thủ đô Hà Nội xác định {{đường lối chung}} của cách mạng Việt Nam là gì?",
     logic: "2 chiến lược song song tại 2 miền: Bắc làm XHCN + Nam làm DTDCND ➔ Thống nhất nước nhà.",
     ans: "Đẩy mạnh {{cách mạng xã hội chủ nghĩa ở miền Bắc}}, tiến hành {{cách mạng dân tộc dân chủ nhân dân ở miền Nam}}, thực hiện {{thống nhất nước nhà}}, hoàn thành độc lập và dân chủ trong cả nước." },
-  { id: 63, grp: "g2", q: "Câu 63. Tháng 9-1960, tại Đại hội đại biểu toàn quốc lần thứ III của Đảng, đã đưa ra triển vọng của cuộc kháng chiến chống Mỹ cứu nước như thế nào?",
+  { id: 63, grp: "g2", q: "Câu 63. Tháng 9-1960, tại {{Đại hội}} đại biểu toàn quốc {{lần thứ III}} của Đảng, đã đưa ra {{triển vọng}} của cuộc kháng chiến chống Mỹ cứu nước như thế nào?",
     logic: "2 vế niềm tin: Thắng lợi cuối cùng thuộc về ta + Nam Bắc sum họp một nhà.",
     ans: "{{Thắng lợi cuối cùng}} nhất định thuộc về nhân dân ta, {{Nam Bắc nhất định sum họp một nhà}}." },
-  { id: 64, grp: "g2", q: "Câu 64. Ngày 15-2-1961, các lực lượng vũ trang ở miền Nam được thống nhất với tên gọi là gì?",
+  { id: 64, grp: "g2", q: "Câu 64. {{Ngày 15-2-1961}}, các {{lực lượng vũ trang ở miền Nam}} được thống nhất với {{tên gọi}} là gì?",
     logic: "Từ khóa định danh: Quân giải phóng miền Nam Việt Nam.",
     ans: "{{Quân giải phóng miền Nam Việt Nam}}." },
-  { id: 65, grp: "g2", q: "Câu 65. Cuộc tổng tiến công và nổi dậy Xuân 1975 diễn ra trong thời gian nào?",
+  { id: 65, grp: "g2", q: "Câu 65. Cuộc {{tổng tiến công và nổi dậy Xuân 1975}} diễn ra trong {{thời gian nào}}?",
     logic: "3 mốc đếm nhanh: 55 ngày đêm (10/3–30/4/1975) • 11h30 ngày 30/4/1975 • Cắm cờ Dinh Độc Lập.",
     ans: "Diễn ra trong {{55 ngày đêm từ ngày 10/3 đến 30/4/1975}}. Vào {{11h30 phút ngày 30/4/1975}}, lá cờ cách mạng được cắm trên nóc {{Dinh Độc Lập}}, kết thúc thắng lợi cuộc kháng chiến chống Mỹ, cứu nước." },
-  { id: 66, grp: "g3", q: "Câu 66. Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta hiện nay nhằm mục tiêu gì?",
+  { id: 66, grp: "g3", q: "Câu 66. {{Nền kinh tế thị trường định hướng xã hội chủ nghĩa}} ở nước ta hiện nay nhằm {{mục tiêu}} gì?",
     logic: "Đúng 10 chữ vàng quen thuộc: Dân giàu, nước mạnh, dân chủ, công bằng, văn minh.",
     ans: "{{Dân giàu, nước mạnh, dân chủ, công bằng, văn minh}}." },
-  { id: 67, grp: "g3", q: "Câu 67. Theo quan điểm của Đảng ta trong công nghiệp hóa, hiện đại hóa hiện nay để tăng trưởng kinh tế cần những yếu tố chủ yếu nào? Yếu tố nào là quyết định?",
+  { id: 67, grp: "g3", q: "Câu 67. Theo quan điểm của Đảng ta trong công nghiệp hóa, hiện đại hóa hiện nay để {{tăng trưởng kinh tế}} cần những {{yếu tố chủ yếu}} nào? {{Yếu tố nào là quyết định}}?",
     logic: "5 yếu tố tăng trưởng: Vốn – KHCN – Con người – Cơ cấu – Thể chế (Con người là quyết định).",
     pair: "Khác Câu 73 (hỏi 3 động lực CNH-HĐH gắn KT tri thức: KHCN, tri thức, nhân lực CLC).",
     ans: "- 5 yếu tố chủ yếu: {{Vốn}}, {{Khoa học và công nghệ}}, {{Con người}}, {{Cơ cấu kinh tế}}, {{Thể chế chính trị và quản lý nhà nước}}.\n- Yếu tố quyết định: {{Con người}}." },
-  { id: 68, grp: "g3", q: "Câu 68. Nghị quyết Hội nghị Trung ương 8 (khóa XI) về chiến lược bảo vệ Tổ quốc trong thời kỳ mới xác định đối tác trong chính sách đối ngoại của Đảng ta hiện nay là gì?",
+  { id: 68, grp: "g3", q: "Câu 68. Nghị quyết Hội nghị {{Trung ương 8 (khóa XI)}} về chiến lược bảo vệ Tổ quốc trong thời kỳ mới xác định {{đối tác}} trong chính sách đối ngoại của Đảng ta hiện nay là gì?",
     logic: "Công thức Đối tác: Tôn trọng độc lập, chủ quyền + Hợp tác bình đẳng, cùng có lợi.",
     ans: "Những ai {{tôn trọng độc lập, chủ quyền}}, thiết lập và mở rộng {{quan hệ hữu nghị, hợp tác bình đẳng, cùng có lợi}} với Việt Nam đều là {{đối tác}}." },
-  { id: 69, grp: "g3", q: "Câu 69. Quan điểm về xây dựng văn hóa trong Nghị quyết hội nghị Trung ương IX (khóa XI) xác định trọng tâm là vấn đề gì?",
+  { id: 69, grp: "g3", q: "Câu 69. Quan điểm về {{xây dựng văn hóa}} trong Nghị quyết hội nghị {{Trung ương IX (khóa XI)}} xác định {{trọng tâm}} là vấn đề gì?",
     logic: "Trọng tâm văn hóa TW9 XI = Xây dựng CON NGƯỜI (nhân cách, lối sống + 7 đức tính).",
     pair: "Khác Câu 70 (hỏi VAI TRÒ văn hóa đối với xã hội).",
     ans: "Chăm lo {{xây dựng con người có nhân cách, lối sống tốt đẹp}}, với các đặc tính cơ bản: {{yêu nước, nhân ái, nghĩa tình, trung thực, đoàn kết, cần cù, sáng tạo}}." },
-  { id: 70, grp: "g3", q: "Câu 70. Văn hóa có vai trò gì đối với sự phát triển xã hội?",
+  { id: 70, grp: "g3", q: "Câu 70. {{Văn hóa}} có {{vai trò}} gì đối với sự {{phát triển xã hội}}?",
     logic: "3 chữ vàng về vai trò: Nền tảng tinh thần – Mục tiêu – Động lực phát triển bền vững.",
     pair: "Khác Câu 69 (hỏi TRỌNG TÂM xây dựng văn hóa là Con người).",
     ans: "Văn hóa là {{nền tảng tinh thần}} của xã hội, là {{mục tiêu}}, là {{động lực phát triển bền vững}} của xã hội." },
-  { id: 71, grp: "g3", q: "Câu 71. Cương lĩnh năm 2011 do Đại hội lần thứ XI của Đảng thông qua, có bổ sung mới đặc trưng nào về xã hội xã hội chủ nghĩa mà nhân dân ta xây dựng?",
+  { id: 71, grp: "g3", q: "Câu 71. {{Cương lĩnh năm 2011}} do {{Đại hội lần thứ XI}} của Đảng thông qua, có {{bổ sung mới đặc trưng}} nào về xã hội xã hội chủ nghĩa mà nhân dân ta xây dựng?",
     logic: "2 điểm mới năm 2011: (1) 10 chữ vàng ('dân chủ' đứng trước 'công bằng') + (2) Nhà nước pháp quyền XHCN do Đảng lãnh đạo.",
     ans: "- “{{Dân giàu, nước mạnh, dân chủ, công bằng, văn minh}}”.\n- “{{Có Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân do Đảng Cộng sản lãnh đạo}}”." },
-  { id: 72, grp: "g3", q: "Câu 72. Đại hội XII của Đảng xác định trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta hiện nay có những thành phần kinh tế nào đang hình thành và phát triển?",
+  { id: 72, grp: "g3", q: "Câu 72. {{Đại hội XII}} của Đảng xác định trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta hiện nay có những {{thành phần kinh tế}} nào đang hình thành và phát triển?",
     logic: "4 thành phần kinh tế (từ Công đến Tư, trong nước đến ngoài nước): Nhà nước – Tập thể – Tư nhân – FDI.",
     ans: "- {{Kinh tế nhà nước}}\n- {{Kinh tế tập thể}}\n- {{Kinh tế tư nhân}}\n- {{Kinh tế có vốn đầu tư nước ngoài}}" },
-  { id: 73, grp: "g3", q: "Câu 73. Theo quan điểm Đại hội XII của Đảng, để tiếp tục đẩy mạnh thực hiện mô hình công nghiệp hóa, hiện đại hóa trong điều kiện phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập quốc tế gắn với phát triển kinh tế tri thức, cần lấy những yếu tố nào làm động lực chủ yếu?",
+  { id: 73, grp: "g3", q: "Câu 73. Theo quan điểm {{Đại hội XII}} của Đảng, để tiếp tục đẩy mạnh thực hiện mô hình công nghiệp hóa, hiện đại hóa trong điều kiện phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập quốc tế gắn với phát triển {{kinh tế tri thức}}, cần lấy những yếu tố nào làm {{động lực chủ yếu}}?",
     logic: "3 động lực CNH-HĐH gắn KT tri thức: KH-CN + Tri thức + Nhân lực chất lượng cao.",
     pair: "Khác Câu 67 (5 yếu tố tăng trưởng chung).",
     ans: "{{Khoa học, công nghệ}}, {{tri thức}} và {{nguồn nhân lực chất lượng cao}}." },
-  { id: 74, grp: "g3", q: "Câu 74. Mối quan hệ giữa hội nhập kinh tế và các lĩnh vực khác được Đại hội XII xác định như thế nào?",
+  { id: 74, grp: "g3", q: "Câu 74. {{Mối quan hệ}} giữa {{hội nhập kinh tế và các lĩnh vực khác}} được {{Đại hội XII}} xác định như thế nào?",
     logic: "Kinh tế làm trung tâm ➔ Mọi lĩnh vực khác xoay quanh tạo thuận lợi cho Kinh tế.",
     ans: "{{Hội nhập kinh tế là trọng tâm}}, các lĩnh vực khác phải {{tạo thuận lợi cho hội nhập kinh tế}}." },
-  { id: 75, grp: "g3", q: "Câu 75. Đảng Cộng sản Việt Nam từ năm 1930 đến nay đã lãnh đạo giai cấp công nhân, nhân dân lao động và toàn thể dân tộc Việt Nam giành được những thắng lợi vĩ đại, đó là những thắng lợi nào?",
+  { id: 75, grp: "g3", q: "Câu 75. Đảng Cộng sản Việt Nam {{từ năm 1930 đến nay}} đã lãnh đạo giai cấp công nhân, nhân dân lao động và toàn thể dân tộc Việt Nam giành được những {{thắng lợi vĩ đại}}, đó là những thắng lợi nào?",
     logic: "3 thắng lợi lịch sử theo trục thời gian: 1945 (CMT8) ➔ Kháng chiến giữ nước ➔ Đổi mới lên CNXH.",
     ans: "- Thắng lợi của {{Cách mạng Tháng Tám năm 1945}}, thành lập nước Việt Nam Dân chủ Cộng hòa.\n- Thắng lợi của {{các cuộc kháng chiến oanh liệt}} để giải phóng dân tộc, bảo vệ Tổ quốc.\n- Thắng lợi của {{sự nghiệp đổi mới}} và từng bước đưa đất nước quá độ lên chủ nghĩa xã hội." }
 ];
@@ -2374,6 +2393,7 @@ let state = {
   shortOrder: shortList.map(s => s.id),
   shortView: 'read', // 'read' | 'cloze' | 'blind' | 'recall' | 'flashcard'
   showShortHints: true,
+  highlightShortQ: true,
   shortRecallInputs: {},
   shortRecallResults: {},
   fcQueue: [],
@@ -2604,6 +2624,9 @@ function initApp() {
       if (typeof p.showShortHints === 'boolean') {
         state.showShortHints = p.showShortHints;
       }
+      if (typeof p.highlightShortQ === 'boolean') {
+        state.highlightShortQ = p.highlightShortQ;
+      }
     }
   } catch (e) {}
 
@@ -2631,7 +2654,8 @@ function saveApp() {
       lockAllCorrectAtD: state.lockAllCorrectAtD,
       mcqIndex: state.mcqIndex,
       shortOrder: state.shortOrder,
-      showShortHints: state.showShortHints
+      showShortHints: state.showShortHints,
+      highlightShortQ: state.highlightShortQ
     }));
   } catch (e) {}
   updateStats();
@@ -3186,10 +3210,24 @@ function toggleShortHints() {
   renderShortTab();
 }
 
+function toggleShortQKw() {
+  state.highlightShortQ = !state.highlightShortQ;
+  saveApp();
+  updateShortAuxBtn();
+  renderShortTab();
+}
+
 function updateShortAuxBtn() {
   const origBtn = document.getElementById('btn-short-orig');
   if (origBtn) {
     origBtn.style.display = isOriginalIdOrder(state.shortOrder, shortList) ? 'none' : 'inline-flex';
+  }
+  const qkwBtn = document.getElementById('btn-short-qkw');
+  if (qkwBtn) {
+    qkwBtn.textContent = state.highlightShortQ ? '🖍️ Tô đề: Bật' : '🖍️ Tô đề: Tắt';
+    qkwBtn.style.background = state.highlightShortQ ? 'var(--warning-soft)' : '';
+    qkwBtn.style.borderColor = state.highlightShortQ ? 'var(--warning)' : '';
+    qkwBtn.style.color = state.highlightShortQ ? 'var(--warning-dark)' : '';
   }
   const hintBtn = document.getElementById('btn-short-hints');
   if (hintBtn) {
@@ -3291,6 +3329,14 @@ function getFilteredShortList(orderArr = state.shortOrder) {
       if (f === 'vague') return state.shortStatus[s.id] === 'vague';
       return true;
     });
+}
+
+function formatShortQuestionHtml(qText) {
+  const text = qText || '';
+  if (!state.highlightShortQ) {
+    return text.replace(/\{\{(.+?)\}\}/g, '$1');
+  }
+  return text.replace(/\{\{(.+?)\}\}/g, '<mark class="q-kw">$1</mark>');
 }
 
 function formatShortAnswerHtml(ansText, mode, openAll) {
@@ -3494,7 +3540,7 @@ function renderShortTab() {
               <span class="q-num-pill">Thẻ ${state.fcShortIdx + 1}/${state.fcQueue.length} • Câu ${item.id}</span>
               <span class="mini-status-pill">Cần nhớ ${tokens.length} từ khóa</span>
             </div>
-            <div style="font-size:1.1rem; font-weight:800; margin-bottom:14px;">${item.q}</div>
+            <div style="font-size:1.1rem; font-weight:800; margin-bottom:14px; line-height:1.58;">${formatShortQuestionHtml(item.q)}</div>
 
             ${state.fcShortFlipped ? `
               ${recRes ? `<div style="margin-bottom:12px;">${renderShortRecallFeedbackHtml(recRes)}</div>` : ''}
@@ -3557,7 +3603,7 @@ function renderShortTab() {
 
         return `<div class="scard ${st}">
           <div class="scard-head">
-            <div class="scard-q">${item.q}</div>
+            <div class="scard-q">${formatShortQuestionHtml(item.q)}</div>
             <span class="mini-status-pill" style="flex-shrink:0;">${tokens.length} ý</span>
           </div>
 
@@ -3606,7 +3652,7 @@ function renderShortTab() {
 
       return `<div class="scard ${st}">
         <div class="scard-head">
-          <div class="scard-q">${item.q}</div>
+          <div class="scard-q">${formatShortQuestionHtml(item.q)}</div>
           <div class="srs-btn-group" style="flex-shrink:0;">
             <button class="srs-btn ${st==='forgot'?'act-forgot':''}" onclick="markShort(${item.id}, 'forgot')" title="Đánh dấu hay quên">🔴</button>
             <button class="srs-btn ${st==='vague'?'act-vague':''}" onclick="markShort(${item.id}, 'vague')" title="Đánh dấu mơ hồ">🟡</button>
